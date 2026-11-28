@@ -123,7 +123,8 @@
       box-shadow: 0 0 0 4px rgba(159, 191, 160, 0.18);
     }
 
-    .dot.error {
+    .dot.error,
+    .dot.offline {
       background: var(--danger);
       box-shadow: 0 0 0 4px rgba(226, 115, 90, 0.18);
     }
@@ -131,11 +132,6 @@
     .dot.loading {
       background: var(--gold);
       box-shadow: 0 0 0 4px rgba(232, 196, 104, 0.18);
-    }
-
-    .dot.offline {
-      background: var(--danger);
-      box-shadow: 0 0 0 4px rgba(226, 115, 90, 0.18);
     }
 
     .icon-btn {
@@ -211,12 +207,6 @@
       filter: brightness(1.08);
     }
 
-    .btn.secondary {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--paper);
-    }
-
     /* ---------- Hero ---------- */
     .hero {
       background: var(--panel);
@@ -241,13 +231,13 @@
       animation: spin var(--spin-duration, 2.2s) linear infinite;
     }
 
-    .rotor.stopped {
-      animation-play-state: paused;
-      opacity: 0.45;
-    }
-
+    .rotor.stopped,
     .rotor.calmo {
       animation-play-state: paused;
+    }
+
+    .rotor.stopped {
+      opacity: 0.45;
     }
 
     @keyframes spin {
@@ -328,37 +318,34 @@
       margin-left: 4px;
     }
 
-    .stat.t {
-      border-left: 3px solid var(--sage);
+    .stat.t { border-left: 3px solid var(--sage); }
+    .stat.omega { border-left: 3px solid var(--cyan); }
+    .stat.v { border-left: 3px solid var(--gold); }
+    .stat.temp { border-left: 3px solid var(--danger); }
+    .stat.pres { border-left: 3px solid var(--gold); }
+
+    /* ---------- 10-min iOS Weather split layout ---------- */
+    .tenmin-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+      align-items: stretch;
     }
 
-    .stat.omega {
-      border-left: 3px solid var(--cyan);
-    }
-
-    .stat.v {
-      border-left: 3px solid var(--gold);
-    }
-
-    .stat.temp {
-      border-left: 3px solid var(--danger);
-    }
-
-    .stat.hum {
-      border-left: 3px solid var(--cyan);
-    }
-
-    .stat.pres {
-      border-left: 3px solid var(--gold);
-    }
-
-    /* ---------- Chart card ---------- */
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 24px;
+    }
+
+    .tenmin-grid .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card-head {
@@ -380,62 +367,120 @@
       margin: 0;
     }
 
-    .tabs {
+    .ios-legend {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .ios-legend span {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
     }
 
-    .tab {
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 7px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
+    .swatch-avg {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--cyan);
+      display: inline-block;
     }
 
-    .tab.active {
-      background: var(--panel-soft);
-      color: var(--paper);
-      border-color: var(--cyan);
-    }
-
-    .page-info {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      padding: 0 12px;
-    }
-
-    .page-btn[disabled] {
-      opacity: .35;
-      cursor: not-allowed;
-    }
-
-    .pagination {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 16px 0 4px;
-    }
-
-    canvas {
-      max-height: 280px;
+    .swatch-gust {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(232, 196, 104, 0.55);
+      display: inline-block;
     }
 
     .chart-wrap {
       position: relative;
-      height: 280px;
+      height: 260px;
+      flex: 1;
+      min-height: 230px;
     }
 
-    @media (max-width:640px) {
-      .chart-wrap {
-        height: 220px;
-      }
+    /* Right 10-min summary panel */
+    .latest-10m-main {
+      background: linear-gradient(160deg, rgba(111, 203, 208, 0.12), rgba(14, 27, 34, 0.45));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .latest-10m-big {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(44px, 6vw, 66px);
+      line-height: .95;
+      color: var(--cyan);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .latest-10m-big .u {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .latest-10m-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--paper);
+      margin-top: 8px;
+    }
+
+    .latest-10m-window {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .mini-10m-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .mini-box .m-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .mini-box .m-val {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--paper);
+      margin-top: 2px;
+    }
+
+    .mini-box .m-val .u {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 3px;
     }
 
     /* ---------- Table ---------- */
@@ -467,48 +512,13 @@
       color: var(--paper);
     }
 
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
     .count-tag {
       font-family: var(--mono);
       font-size: 12px;
       color: var(--muted);
     }
 
-    /* ---------- Empty / error state ---------- */
-    .state-box {
-      background: var(--panel);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius);
-      padding: 40px 24px;
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .state-box strong {
-      color: var(--paper);
-      display: block;
-      margin-bottom: 6px;
-      font-family: var(--body);
-    }
-
-    .state-box.is-error {
-      border-color: rgba(226, 115, 90, .4);
-    }
-
-    footer {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      opacity: .7;
-      margin-top: 10px;
-    }
-
-    /* ---------- HLI: del viento a la alerta ---------- */
+    /* ---------- HLI ---------- */
     .flow {
       display: grid;
       grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
@@ -582,7 +592,7 @@
     .hli-formula .note {
       display: block;
       margin-top: 8px;
-      opacity: .65;
+      opacity: .75;
       font-size: 12px;
     }
 
@@ -607,13 +617,6 @@
 
     .slider-field label .sim {
       color: var(--gold);
-      text-transform: none;
-      letter-spacing: 0;
-      font-style: italic;
-    }
-
-    .slider-field label .real {
-      color: var(--sage);
       text-transform: none;
       letter-spacing: 0;
       font-style: italic;
@@ -719,7 +722,22 @@
       display: block;
     }
 
-    @media (max-width:640px) {
+    footer {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      opacity: .75;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .tenmin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
@@ -736,9 +754,13 @@
       .drawer {
         grid-template-columns: 1fr;
       }
+
+      .chart-wrap {
+        height: 220px;
+      }
     }
 
-    @media (max-width:760px) {
+    @media (max-width: 760px) {
       .flow {
         grid-template-columns: 1fr;
       }
@@ -794,7 +816,7 @@
     <div class="hero" id="hero">
       <div class="rotor-wrap">
         <svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
-          <g class="rotor" id="rotorGroup">
+          <g class="rotor stopped" id="rotorGroup">
             <circle cx="70" cy="70" r="5" fill="var(--paper)" />
             <g>
               <line x1="70" y1="70" x2="70" y2="22" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" />
@@ -834,8 +856,77 @@
       </div>
     </div>
 
-    <!-- STATS AMBIENTALES (BMP180) -->
-    <p class="eyebrow" style="margin: 4px 0 10px;">Sensor ambiental · BMP180</p>
+    <!-- VENTANA DE 10 MINUTOS: GRÁFICO IOS A LA IZQUIERDA + PROMEDIO ÚLTIMOS 10 MIN A LA DERECHA -->
+    <div class="tenmin-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Ventanas de 10 min · Estilo Clima iOS</h2>
+          <div class="ios-legend">
+            <span><i class="swatch-avg"></i>Promedio 10 min</span>
+            <span><i class="swatch-gust"></i>Ráfaga máx.</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="iosWindChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Último periodo · 10 min</h2>
+        </div>
+
+        <div class="latest-10m-main">
+          <span class="eyebrow" style="margin-bottom:0;">Promedio de viento (10 min)</span>
+          <div class="latest-10m-big">
+            <span id="avg10Kmh">--</span>
+            <span class="u">km/h</span>
+          </div>
+          <div class="latest-10m-sub" id="avg10Ms">-- m/s</div>
+          <div class="latest-10m-window" id="window10Label">Esperando ventana…</div>
+        </div>
+
+        <div class="mini-10m-grid">
+          <div class="mini-box">
+            <div class="m-label">Ráfaga máx. (10m)</div>
+            <div class="m-val" id="gust10Kmh">--<span class="u">km/h</span></div>
+          </div>
+          <div class="mini-box">
+            <div class="m-label">Muestras en bloque</div>
+            <div class="m-val" id="samples10Count">--<span class="u">lec</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMEN DE VENTANAS DE 10 MINUTOS -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Historial consolidado en bloques de 10 minutos</h2>
+        <span class="count-tag" id="windowsCount">0 bloques</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bloque (10 min)</th>
+              <th>Prom. (km/h)</th>
+              <th>Prom. (m/s)</th>
+              <th>Ráfaga (km/h)</th>
+              <th>Muestras</th>
+            </tr>
+          </thead>
+          <tbody id="windowsTableBody">
+            <tr>
+              <td colspan="5" style="color: var(--muted); text-align: center;">Cargando ventanas de 10 minutos…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STATS AMBIENTALES (BMP180 / BMP280) -->
+    <p class="eyebrow" style="margin: 4px 0 10px;">Sensor ambiental · BMP180 / BMP280</p>
     <div class="stats" style="grid-template-columns: repeat(2, 1fr);">
       <div class="stat temp">
         <div class="label">Temperatura</div>
@@ -860,7 +951,7 @@
         </div>
         <div class="flow-arrow">→</div>
         <div class="flow-node ws">
-          <span class="tag">Viento real · prom. 5 lecturas</span>
+          <span class="tag">Viento real · prom. 10 min</span>
           <span class="big" id="hliWS">-- m/s</span>
         </div>
         <div class="flow-arrow">→</div>
@@ -879,23 +970,16 @@
         Si BGT &lt; 25°C&nbsp;&nbsp;HLI = 10.66 + 0.28·HR + 1.3·BGT − <span class="ws-hl">WS</span><br>
         Si BGT ≥ 25°C&nbsp;&nbsp;HLI = 8.62 + 0.38·HR + 1.55·BGT − 0.5·<span class="ws-hl">WS</span> +
         e<sup>(2.4−WS)</sup>
-        <span class="note">WS = viento real (tu anemómetro) · HR = humedad relativa (%), ingreso manual ·
-          BGT = temp. de globo negro (°C), ingreso manual — el sensor instalado es un BMP180 (confirmado por
-          su chip ID), que mide temperatura y presión, pero no humedad ni globo negro. Ambos valores los
-          escribe quien opera el panel. Fórmula: Gaughan et al., 2008. Umbral oficial de ganancia de calor
-          para Bos indicus 100% (Nelore): HLI 96. La franja 75–96 es un margen de alerta temprana propio del
-          proyecto, antes de alcanzar el umbral validado por el paper.</span>
+        <span class="note">WS = viento real en m/s · HR = humedad relativa (%) · BGT = temperatura de globo negro (°C). Fórmula: Gaughan et al., 2008.</span>
       </div>
 
       <div class="hli-controls">
         <div class="slider-field">
-          <label>Temp. de globo negro (BGT) <span class="sim">manual</span> <span class="val" id="bgtVal">32
-              °C</span></label>
+          <label>Temp. de globo negro (BGT) <span class="sim">manual</span> <span class="val" id="bgtVal">32 °C</span></label>
           <input type="range" id="bgtInput" min="15" max="45" step="1" value="32">
         </div>
         <div class="slider-field">
-          <label>Humedad relativa (HR) <span class="sim">manual</span> <span class="val" id="rhVal">65
-              %</span></label>
+          <label>Humedad relativa (HR) <span class="sim">manual</span> <span class="val" id="rhVal">65 %</span></label>
           <input type="range" id="rhInput" min="20" max="100" step="1" value="65">
         </div>
       </div>
@@ -908,597 +992,383 @@
               <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--muted)" opacity="0.13" />
               <ellipse cx="110" cy="132" rx="85" ry="7" fill="var(--bg)" opacity="0.35" />
               <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="64" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="90" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <path d="M62 52 q-22 12 -28 50" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" />
-              <path d="M30 98 q-4 10 2 16 q6 -4 4 -14 Z" fill="var(--bg)" />
               <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <ellipse cx="112" cy="46" rx="42" ry="11" fill="#ffffff" opacity="0.18" />
-              <path d="M90 44 q14 -8 24 2 q4 12 -10 16 q-16 2 -18 -8 q-2 -6 4 -10 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M148 78 q12 -6 16 6 q2 10 -10 12 q-12 0 -12 -10 q0 -6 6 -8 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M108 88 q8 -4 10 4 q0 8 -8 8 q-8 -2 -6 -8 Z" fill="var(--bg)" opacity="0.92" />
               <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="156" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="178" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <g transform="translate(-6,20) rotate(20 183 55)">
-                <ellipse cx="183" cy="55" rx="27" ry="25" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-                <ellipse cx="162" cy="40" rx="9" ry="12" fill="var(--gold)" transform="rotate(-35 162 40)" />
-                <ellipse cx="196" cy="36" rx="9" ry="11" fill="var(--gold)" transform="rotate(15 196 36)" />
-                <path d="M168 31 q-2 -9 4 -13" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <path d="M192 28 q4 -8 10 -10" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <ellipse cx="172" cy="48" rx="9" ry="7" fill="var(--bg)" opacity="0.85" transform="rotate(-10 172 48)" />
-                <ellipse cx="202" cy="64" rx="15" ry="11" fill="var(--panel-soft)" stroke="var(--line)" stroke-width="1.5" />
-                <ellipse cx="197" cy="63" rx="2" ry="2.6" fill="var(--bg)" />
-                <ellipse cx="207" cy="63" rx="2" ry="2.6" fill="var(--bg)" />
-                <path d="M172 56 q5 4 10 0" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M192 75 h10" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" />
-              </g>
-              <text x="184" y="20" font-family="monospace" font-size="11" fill="var(--muted)">z</text>
-              <text x="194" y="9" font-family="monospace" font-size="14" fill="var(--muted)">Z</text>
+              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
+              <circle cx="185" cy="56" r="2.2" fill="var(--bg)" />
+              <circle cx="196" cy="56" r="2.2" fill="var(--bg)" />
+              <text x="198" y="24" font-family="monospace" font-size="12" fill="var(--muted)">zZ</text>
             </svg>
             <svg id="cowSafe" class="cow-state" viewBox="0 0 220 140">
               <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--sage)" opacity="0.15" />
-              <ellipse cx="110" cy="132" rx="85" ry="7" fill="var(--bg)" opacity="0.35" />
               <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="64" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="90" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <path d="M62 52 q-22 12 -28 50" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" />
-              <path d="M30 98 q-4 10 2 16 q6 -4 4 -14 Z" fill="var(--bg)" />
               <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <ellipse cx="112" cy="46" rx="42" ry="11" fill="#ffffff" opacity="0.18" />
-              <path d="M90 44 q14 -8 24 2 q4 12 -10 16 q-16 2 -18 -8 q-2 -6 4 -10 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M148 78 q12 -6 16 6 q2 10 -10 12 q-12 0 -12 -10 q0 -6 6 -8 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M108 88 q8 -4 10 4 q0 8 -8 8 q-8 -2 -6 -8 Z" fill="var(--bg)" opacity="0.92" />
               <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="156" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="178" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <g>
-                <ellipse cx="183" cy="55" rx="27" ry="25" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-                <ellipse cx="162" cy="38" rx="9" ry="13" fill="var(--gold)" transform="rotate(-25 162 38)" />
-                <ellipse cx="196" cy="34" rx="9" ry="12" fill="var(--gold)" transform="rotate(20 196 34)" />
-                <path d="M168 28 q-2 -10 4 -14" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <path d="M192 25 q4 -9 10 -11" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <ellipse cx="172" cy="48" rx="9" ry="7" fill="var(--bg)" opacity="0.85" transform="rotate(-10 172 48)" />
-                <ellipse cx="202" cy="64" rx="15" ry="11" fill="var(--panel-soft)" stroke="var(--line)" stroke-width="1.5" />
-                <ellipse cx="197" cy="63" rx="2" ry="2.6" fill="var(--bg)" />
-                <ellipse cx="207" cy="63" rx="2" ry="2.6" fill="var(--bg)" />
-                <path d="M167 53 q5 -8 10 0" fill="none" stroke="var(--bg)" stroke-width="2.8" stroke-linecap="round" />
-                <path d="M195 53 q5 -8 10 0" fill="none" stroke="var(--bg)" stroke-width="2.8" stroke-linecap="round" />
-                <path d="M194 72 q8 5 16 0" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-              </g>
+              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
+              <path d="M181 55 q4 -6 8 0" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M193 55 q4 -6 8 0" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M187 67 q6 4 12 0" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" />
             </svg>
             <svg id="cowWatch" class="cow-state" viewBox="0 0 220 140">
               <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--gold)" opacity="0.15" />
-              <ellipse cx="110" cy="132" rx="85" ry="7" fill="var(--bg)" opacity="0.35" />
               <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="64" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="90" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <path d="M62 52 q-22 12 -28 50" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" />
-              <path d="M30 98 q-4 10 2 16 q6 -4 4 -14 Z" fill="var(--bg)" />
               <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <ellipse cx="112" cy="46" rx="42" ry="11" fill="#ffffff" opacity="0.18" />
-              <path d="M90 44 q14 -8 24 2 q4 12 -10 16 q-16 2 -18 -8 q-2 -6 4 -10 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M148 78 q12 -6 16 6 q2 10 -10 12 q-12 0 -12 -10 q0 -6 6 -8 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M108 88 q8 -4 10 4 q0 8 -8 8 q-8 -2 -6 -8 Z" fill="var(--bg)" opacity="0.92" />
               <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="156" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="178" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <g>
-                <ellipse cx="183" cy="55" rx="27" ry="25" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-                <ellipse cx="160" cy="34" rx="9" ry="13" fill="var(--gold)" transform="rotate(-12 160 34)" />
-                <ellipse cx="198" cy="32" rx="9" ry="12" fill="var(--gold)" transform="rotate(10 198 32)" />
-                <path d="M168 28 q-2 -10 4 -14" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <path d="M192 25 q4 -9 10 -11" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <ellipse cx="172" cy="48" rx="9" ry="7" fill="var(--bg)" opacity="0.85" transform="rotate(-10 172 48)" />
-                <ellipse cx="202" cy="64" rx="15" ry="11" fill="var(--panel-soft)" stroke="var(--line)" stroke-width="1.5" />
-                <ellipse cx="197" cy="63" rx="2" ry="2.6" fill="var(--bg)" />
-                <ellipse cx="207" cy="63" rx="2" ry="2.6" fill="var(--bg)" />
-                <path d="M165 44 L175 40" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M201 40 L191 44" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="173" cy="54" r="3" fill="var(--bg)" />
-                <circle cx="193" cy="54" r="3" fill="var(--bg)" />
-                <path d="M195 73 q8 2 16 0" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-              </g>
-              <path d="M205 14 C 208 20, 208 24, 205 26 C 202 24, 202 20, 205 14 Z" fill="var(--cyan)" opacity="0.85" />
+              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
+              <circle cx="184" cy="56" r="2.5" fill="var(--bg)" />
+              <circle cx="196" cy="56" r="2.5" fill="var(--bg)" />
+              <line x1="181" y1="50" x2="187" y2="52" stroke="var(--bg)" stroke-width="2.2" />
+              <line x1="201" y1="50" x2="195" y2="52" stroke="var(--bg)" stroke-width="2.2" />
             </svg>
             <svg id="cowDanger" class="cow-state" viewBox="0 0 220 140">
-              <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--danger)" opacity="0.15" />
-              <ellipse cx="110" cy="132" rx="85" ry="7" fill="var(--bg)" opacity="0.35" />
+              <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--danger)" opacity="0.18" />
               <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="64" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="90" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <path d="M62 52 q-22 12 -28 50" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" />
-              <path d="M30 98 q-4 10 2 16 q6 -4 4 -14 Z" fill="var(--bg)" />
               <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <ellipse cx="112" cy="46" rx="42" ry="11" fill="#ffffff" opacity="0.18" />
-              <path d="M90 44 q14 -8 24 2 q4 12 -10 16 q-16 2 -18 -8 q-2 -6 4 -10 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M148 78 q12 -6 16 6 q2 10 -10 12 q-12 0 -12 -10 q0 -6 6 -8 Z" fill="var(--bg)" opacity="0.92" />
-              <path d="M108 88 q8 -4 10 4 q0 8 -8 8 q-8 -2 -6 -8 Z" fill="var(--bg)" opacity="0.92" />
               <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="156" cy="126" rx="7" ry="4" fill="var(--bg)" />
               <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="178" cy="126" rx="7" ry="4" fill="var(--bg)" />
-              <g transform="translate(-4,26) rotate(28 183 55)">
-                <ellipse cx="183" cy="55" rx="27" ry="25" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-                <ellipse cx="162" cy="40" rx="9" ry="12" fill="var(--gold)" transform="rotate(-35 162 40)" />
-                <ellipse cx="196" cy="36" rx="9" ry="11" fill="var(--gold)" transform="rotate(15 196 36)" />
-                <path d="M168 31 q-2 -9 4 -13" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <path d="M192 28 q4 -8 10 -10" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round" />
-                <ellipse cx="172" cy="48" rx="9" ry="7" fill="var(--bg)" opacity="0.85" transform="rotate(-10 172 48)" />
-                <path d="M164 38 L174 44" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M202 38 L192 44" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M167 52 q5 8 10 0" fill="none" stroke="var(--bg)" stroke-width="2.8" stroke-linecap="round" />
-                <path d="M195 52 q5 8 10 0" fill="none" stroke="var(--bg)" stroke-width="2.8" stroke-linecap="round" />
-                <ellipse cx="202" cy="68" rx="13" ry="9" fill="var(--bg)" />
-                <path d="M196 72 q6 12 12 0 q-6 3 -12 0 Z" fill="var(--danger)" />
-              </g>
-              <path d="M150 12 C 153 18, 153 22, 150 24 C 147 22, 147 18, 150 12 Z" fill="var(--cyan)" opacity="0.85" />
-              <path d="M196 6 C 199 12, 199 16, 196 18 C 193 16, 193 12, 196 6 Z" fill="var(--cyan)" opacity="0.85" />
+              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--danger)" stroke-width="2.5" />
+              <circle cx="184" cy="56" r="2.8" fill="var(--danger)" />
+              <circle cx="196" cy="56" r="2.8" fill="var(--danger)" />
+              <path d="M185 68 q6 -4 12 0" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
+
         <div>
-          <p class="eyebrow" style="margin-bottom:4px;">HLI calculado</p>
-          <div class="hli-number"><span id="hliValue">--</span><span class="u">índice</span></div>
+          <span class="eyebrow" style="margin-bottom:4px;">Índice HLI calculado</span>
+          <div class="hli-number"><span id="hliValue">--</span><span class="u">pts</span></div>
         </div>
-        <div id="hliBadge" class="hli-badge idle">Esperando datos</div>
-      </div>
 
-    </div>
-
-    <!-- ERROR / EMPTY STATE -->
-    <div class="state-box" id="stateBox" style="display:none;"></div>
-
-    <!-- CHART -->
-    <div class="card">
-      <div class="card-head">
-        <h2>Histórico de lecturas</h2>
-        <div class="tabs">
-          <button class="tab active" data-metric="km_h">km/h</button>
-          <button class="tab" data-metric="omega_rad_s">ω rad/s</button>
-          <button class="tab" data-metric="periodo_s">T (s)</button>
-          <button class="tab" data-metric="v_real_m_s">v (m/s)</button>
-          <button class="tab" data-metric="temperatura_c">Temp °C</button>
-          <button class="tab" data-metric="presion_hpa">Presión hPa</button>
-        </div>
-        <div class="tabs" id="timeFilterTabs"></div>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="chart"></canvas>
+        <div class="hli-badge idle" id="hliBadge">Sin lectura</div>
       </div>
     </div>
 
-    <!-- TABLE -->
-    <div class="card">
-      <div class="card-head">
-        <h2>Lecturas recientes</h2>
-        <span class="count-tag" id="countTag">0 lecturas</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Hora</th>
-              <th>T (s)</th>
-              <th>ω (rad/s)</th>
-              <th>v (m/s)</th>
-              <th>km/h</th>
-              <th>Temp °C</th>
-              <th>Presión hPa</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-        <div class="pagination" id="tablePagination"></div>
-      </div>
-    </div>
-
-    <footer>AgrOriente — Proyecto para la feria de Ingeniería de Sistemas 1er Semestre · UNIFRANZ Santa Cruz de la
-      Sierra</footer>
+    <footer>AgrOriente · Ventanas meteorológicas de 10 minutos · Santa Cruz de la Sierra</footer>
   </div>
 
   <script>
-    const state = {
-      url: document.getElementById('urlInput').value,
-      apiKey: '',
-      intervalMs: 5000,
-      staleMs: 15000, // si la última lectura tiene más de esto, el ESP32 se considera desconectado
-      timer: null,
-      metric: 'km_h',
-      timeRange: 'all',
-      data: [],
-      tablePage: 1,
-      tablePageSize: 25,
-    };
+    const DEMO_READINGS = [
+      { km_h: 11.4, v_real_m_s: 3.17, omega_rad_s: 39.6, periodo_s: 0.158, recibido_en: '2026-11-28 22:02:00' },
+      { km_h: 16.8, v_real_m_s: 4.67, omega_rad_s: 58.3, periodo_s: 0.107, recibido_en: '2026-11-28 22:07:00' },
+      { km_h: 13.2, v_real_m_s: 3.67, omega_rad_s: 45.8, periodo_s: 0.137, recibido_en: '2026-11-28 22:12:00' },
+      { km_h: 21.5, v_real_m_s: 5.97, omega_rad_s: 74.6, periodo_s: 0.084, recibido_en: '2026-11-28 22:18:00' },
+      { km_h: 14.6, v_real_m_s: 4.06, omega_rad_s: 50.7, periodo_s: 0.124, recibido_en: '2026-11-28 22:23:00' },
+      { km_h: 19.2, v_real_m_s: 5.33, omega_rad_s: 66.6, periodo_s: 0.094, recibido_en: '2026-11-28 22:28:00' },
+      { km_h: 15.0, v_real_m_s: 4.17, omega_rad_s: 52.1, periodo_s: 0.120, recibido_en: '2026-11-28 22:34:00' },
+      { km_h: 24.0, v_real_m_s: 6.67, omega_rad_s: 83.3, periodo_s: 0.075, recibido_en: '2026-11-28 22:38:00' },
+      { km_h: 16.4, v_real_m_s: 4.56, omega_rad_s: 56.9, periodo_s: 0.110, recibido_en: '2026-11-28 22:43:00' },
+      { km_h: 20.8, v_real_m_s: 5.78, omega_rad_s: 72.2, periodo_s: 0.087, recibido_en: '2026-11-28 22:48:00' }
+    ];
 
-    const METRIC_META = {
-      km_h: { label: 'Velocidad (km/h)', color: 'var(--gold)', decimals: 2 },
-      omega_rad_s: { label: 'ω (rad/s)', color: 'var(--cyan)', decimals: 2 },
-      periodo_s: { label: 'T (s)', color: 'var(--sage)', decimals: 4 },
-      v_real_m_s: { label: 'v (m/s)', color: 'var(--danger)', decimals: 2 },
-      temperatura_c: { label: 'Temperatura (°C)', color: 'var(--danger)', decimals: 1 },
-      presion_hpa: { label: 'Presión (hPa)', color: 'var(--gold)', decimals: 1 },
-    };
+    let pollTimer = null;
+    let windChart = null;
+    let latestWindMs = null;
 
-    const TIME_FILTERS = {
-      '1h': { label: 'Última hora' },
-      '24h': { label: 'Últimas 24h' },
-      'yesterday': { label: 'Ayer' },
-      '7d': { label: 'Últimos 7 días' },
-      'all': { label: 'Todo' },
-    };
+    const settingsBtn = document.getElementById('settingsBtn');
+    const drawer = document.getElementById('drawer');
+    const connectBtn = document.getElementById('connectBtn');
+    const urlInput = document.getElementById('urlInput');
+    const keyInput = document.getElementById('keyInput');
+    const intervalInput = document.getElementById('intervalInput');
 
-    const dot = document.getElementById('statusDot');
-    const statusText = document.getElementById('statusText');
-    const stateBox = document.getElementById('stateBox');
-    const rotorGroup = document.getElementById('rotorGroup');
+    settingsBtn.addEventListener('click', () => drawer.classList.toggle('open'));
 
-    function setStatus(kind, text) {
-      dot.className = 'dot ' + kind;
+    function setStatus(state, text) {
+      const dot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+      dot.className = 'dot ' + state;
       statusText.textContent = text;
     }
 
-    function showState(message, isError) {
-      stateBox.style.display = 'block';
-      stateBox.className = 'state-box' + (isError ? ' is-error' : '');
-      stateBox.innerHTML = message;
-    }
-    function hideState() { stateBox.style.display = 'none'; }
-
-    function resolveVar(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    }
-
-    function hexToRgba(hex, alpha) {
-      const h = hex.replace('#', '');
-      const r = parseInt(h.substring(0, 2), 16);
-      const g = parseInt(h.substring(2, 4), 16);
-      const b = parseInt(h.substring(4, 6), 16);
-      return `rgba(${r},${g},${b},${alpha})`;
+    function updateRotor(kmh) {
+      const rotor = document.getElementById('rotorGroup');
+      if (!kmh || kmh <= 0.4) {
+        rotor.classList.add('calmo');
+        rotor.classList.remove('stopped');
+        return;
+      }
+      rotor.classList.remove('stopped', 'calmo');
+      const duration = Math.max(0.25, Math.min(4.5, 18 / kmh));
+      rotor.style.setProperty('--spin-duration', duration.toFixed(2) + 's');
     }
 
-    // ---------- Chart setup ----------
-    const ctx = document.getElementById('chart').getContext('2d');
-    let chart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: [], datasets: [{
-          label: METRIC_META.km_h.label,
-          data: [],
-          borderColor: resolveVar('--gold'),
-          backgroundColor: 'rgba(232,196,104,0.12)',
-          borderWidth: 2,
-          pointRadius: 2,
-          tension: 0.3,
-          fill: true
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: { duration: 250 },
-        scales: {
-          x: { ticks: { color: resolveVar('--muted'), font: { family: 'IBM Plex Mono', size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
-          y: { ticks: { color: resolveVar('--muted'), font: { family: 'IBM Plex Mono', size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+    function parseTimestampTo10MinBucket(raw) {
+      const normalized = raw ? String(raw).replace(' ', 'T') + (String(raw).includes('Z') || String(raw).includes('+') ? '' : 'Z') : '';
+      const d = new Date(normalized);
+      if (Number.isNaN(d.getTime())) {
+        return { key: 'sin-fecha', label: 'Bloque', sortTime: 0 };
+      }
+      const bucketStart = new Date(Math.floor(d.getTime() / (10 * 60 * 1000)) * (10 * 60 * 1000));
+      const hh = String(bucketStart.getHours()).padStart(2, '0');
+      const mm = String(bucketStart.getMinutes()).padStart(2, '0');
+      const endDate = new Date(bucketStart.getTime() + 10 * 60 * 1000);
+      const ehh = String(endDate.getHours()).padStart(2, '0');
+      const emm = String(endDate.getMinutes()).padStart(2, '0');
+      return {
+        key: bucketStart.toISOString(),
+        label: `${hh}:${mm}–${ehh}:${emm}`,
+        sortTime: bucketStart.getTime()
+      };
+    }
+
+    function groupBy10Minutes(rows) {
+      const map = new Map();
+      for (const r of rows) {
+        const kmh = Number(r.km_h ?? (Number(r.v_real_m_s || 0) * 3.6));
+        const ms = Number(r.v_real_m_s ?? (kmh / 3.6));
+        const bucket = parseTimestampTo10MinBucket(r.recibido_en);
+        if (!map.has(bucket.key)) {
+          map.set(bucket.key, {
+            key: bucket.key,
+            label: bucket.label,
+            sortTime: bucket.sortTime,
+            sumKmh: 0,
+            sumMs: 0,
+            maxKmh: 0,
+            count: 0
+          });
+        }
+        const entry = map.get(bucket.key);
+        entry.sumKmh += kmh;
+        entry.sumMs += ms;
+        if (kmh > entry.maxKmh) entry.maxKmh = kmh;
+        entry.count += 1;
+      }
+
+      return Array.from(map.values())
+        .sort((a, b) => a.sortTime - b.sortTime)
+        .map(b => ({
+          label: b.label,
+          avgKmh: Number((b.sumKmh / b.count).toFixed(1)),
+          avgMs: Number((b.sumMs / b.count).toFixed(2)),
+          gustKmh: Number(b.maxKmh.toFixed(1)),
+          count: b.count
+        }));
+    }
+
+    function renderIosChart(buckets) {
+      const ctx = document.getElementById('iosWindChart').getContext('2d');
+      const labels = buckets.map(b => b.label);
+      const avgData = buckets.map(b => b.avgKmh);
+      const gustData = buckets.map(b => b.gustKmh);
+
+      const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+      gradient.addColorStop(0, 'rgba(111, 203, 208, 0.36)');
+      gradient.addColorStop(1, 'rgba(111, 203, 208, 0.01)');
+
+      if (windChart) {
+        windChart.destroy();
+      }
+
+      windChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Ráfaga máx. (km/h)',
+              data: gustData,
+              borderColor: 'rgba(232, 196, 104, 0.45)',
+              backgroundColor: 'rgba(232, 196, 104, 0.08)',
+              borderWidth: 2,
+              borderDash: [4, 4],
+              pointRadius: 3,
+              pointBackgroundColor: 'rgba(232, 196, 104, 0.65)',
+              tension: 0.35,
+              fill: '+1'
+            },
+            {
+              label: 'Promedio 10 min (km/h)',
+              data: avgData,
+              borderColor: '#6FCBD0',
+              backgroundColor: gradient,
+              borderWidth: 3,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              pointBackgroundColor: '#F2EFE6',
+              pointBorderColor: '#6FCBD0',
+              pointBorderWidth: 2,
+              tension: 0.35,
+              fill: 'origin'
+            }
+          ]
         },
-        plugins: { legend: { display: false } }
-      }
-    });
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.metric = btn.dataset.metric;
-        renderChart();
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0E1B22',
+              titleColor: '#F2EFE6',
+              bodyColor: '#F2EFE6',
+              borderColor: '#2A4954',
+              borderWidth: 1
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#8AA0A6', font: { family: 'IBM Plex Mono', size: 11 } },
+              grid: { color: 'rgba(138, 160, 166, 0.10)' }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                color: '#8AA0A6',
+                font: { family: 'IBM Plex Mono', size: 11 },
+                callback: v => v + ' km/h'
+              },
+              grid: { color: 'rgba(138, 160, 166, 0.12)' }
+            }
+          }
+        }
       });
-    });
-
-    // Time filter buttons — generate from TIME_FILTERS
-    Object.entries(TIME_FILTERS).forEach(([key, val]) => {
-      const btn = document.createElement('button');
-      btn.className = 'tab time-filter' + (key === 'all' ? ' active' : '');
-      btn.dataset.filter = key;
-      btn.textContent = val.label;
-      document.getElementById('timeFilterTabs').appendChild(btn);
-    });
-
-    document.querySelectorAll('.time-filter').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.time-filter').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.timeRange = btn.dataset.filter;
-        fetchData();
-      });
-    });
-
-    function timePart(recibidoEn) {
-      const d = new Date(recibidoEn);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const yyyy = d.getFullYear();
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      const ss = String(d.getSeconds()).padStart(2, '0');
-      return `${dd}/${mm}/${yyyy} ${hh}:${mi}:${ss}`;
     }
 
-    // Lecturas de antes del BME680 (o sin sensor conectado) traen estos campos en null.
-    function fmtOrDash(val, decimals) {
-      return (val === null || val === undefined) ? '—' : val.toFixed(decimals);
-    }
+    function renderDashboard(rows, isDemo = false) {
+      const cleanRows = Array.isArray(rows) && rows.length ? rows : DEMO_READINGS;
+      const last = cleanRows[cleanRows.length - 1];
 
-    // Etiqueta corta para el eje X del gráfico — la fecha completa con segundos
-    // se comía toda la altura disponible al rotar en pantallas angostas.
-    function chartLabelPart(recibidoEn) {
-      const d = new Date(recibidoEn);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      return `${dd}/${mm} ${hh}:${mi}`;
-    }
+      const kmh = Number(last.km_h ?? (Number(last.v_real_m_s || 0) * 3.6));
+      const ms = Number(last.v_real_m_s ?? (kmh / 3.6));
+      const omega = Number(last.omega_rad_s ?? 0);
+      const periodo = Number(last.periodo_s ?? 0);
 
-    function renderChart() {
-      const meta = METRIC_META[state.metric];
-      const recent = state.data;
-      chart.data.labels = recent.map(d => chartLabelPart(d.recibido_en));
-      chart.data.datasets[0].label = meta.label;
-      chart.data.datasets[0].data = recent.map(d => d[state.metric]);
-      const resolved = resolveVar(meta.color.replace('var(', '').replace(')', ''));
-      chart.data.datasets[0].borderColor = resolved;
-      chart.data.datasets[0].backgroundColor = hexToRgba(resolved, 0.12);
-      chart.update();
-    }
+      document.getElementById('kmhValue').textContent = kmh.toFixed(1);
+      document.getElementById('lastUpdated').textContent =
+        (isDemo ? 'Datos de ejemplo · ' : 'Última lectura · ') + (last.recibido_en || 'ahora');
 
-    function renderHero(latest) {
-      rotorGroup.classList.remove('stopped');
-      document.getElementById('kmhValue').textContent = latest.km_h.toFixed(2);
-      document.getElementById('tValue').innerHTML = latest.periodo_s.toFixed(4) + '<span class="u">s</span>';
-      document.getElementById('omegaValue').innerHTML = latest.omega_rad_s.toFixed(2) + '<span class="u">rad/s</span>';
-      document.getElementById('vValue').innerHTML = latest.v_real_m_s.toFixed(2) + '<span class="u">m/s</span>';
-      document.getElementById('tempValue').innerHTML = fmtOrDash(latest.temperatura_c, 1) + '<span class="u">°C</span>';
-      document.getElementById('presValue').innerHTML = fmtOrDash(latest.presion_hpa, 1) + '<span class="u">hPa</span>';
-      document.getElementById('lastUpdated').textContent = 'Última lectura · ' + timePart(latest.recibido_en) + ' · ID #' + latest.id;
+      document.getElementById('tValue').innerHTML = `${periodo ? periodo.toFixed(3) : '--'}<span class="u">s</span>`;
+      document.getElementById('omegaValue').innerHTML = `${omega ? omega.toFixed(1) : '--'}<span class="u">rad/s</span>`;
+      document.getElementById('vValue').innerHTML = `${ms ? ms.toFixed(2) : '--'}<span class="u">m/s</span>`;
 
-      if (latest.km_h < 0.05) {
-        // Viento en calma real (el firmware manda periodo_s=0 cuando el anemómetro está
-        // quieto). Sin este chequeo, Math.max(0.3, 0) interpreta "período 0" como el giro
-        // MÁS RÁPIDO posible — exactamente al revés de lo que significa. Pausamos sin atenuar
-        // opacidad porque el dato sigue siendo en vivo, no es una desconexión.
-        rotorGroup.classList.add('calmo');
-      } else {
-        rotorGroup.classList.remove('calmo');
-        const duration = Math.min(8, Math.max(0.3, latest.periodo_s));
-        rotorGroup.style.setProperty('--spin-duration', duration + 's');
+      updateRotor(kmh);
+
+      const buckets = groupBy10Minutes(cleanRows);
+      renderIosChart(buckets);
+
+      const latestBucket = buckets[buckets.length - 1];
+      if (latestBucket) {
+        document.getElementById('avg10Kmh').textContent = latestBucket.avgKmh.toFixed(1);
+        document.getElementById('avg10Ms').textContent = `Equivalente: ${latestBucket.avgMs.toFixed(2)} m/s`;
+        document.getElementById('window10Label').textContent = `Ventana ${latestBucket.label} ${isDemo ? '(ejemplo)' : ''}`;
+        document.getElementById('gust10Kmh').innerHTML = `${latestBucket.gustKmh.toFixed(1)}<span class="u">km/h</span>`;
+        document.getElementById('samples10Count').innerHTML = `${latestBucket.count}<span class="u">lec</span>`;
+
+        latestWindMs = latestBucket.avgMs;
+        updateHli();
       }
+
+      document.getElementById('windowsCount').textContent = `${buckets.length} bloques`;
+      const tbody = document.getElementById('windowsTableBody');
+      tbody.innerHTML = buckets.slice().reverse().map(b => `
+        <tr>
+          <td>${b.label}</td>
+          <td>${b.avgKmh.toFixed(1)}</td>
+          <td>${b.avgMs.toFixed(2)}</td>
+          <td>${b.gustKmh.toFixed(1)}</td>
+          <td>${b.count}</td>
+        </tr>
+      `).join('');
     }
 
-    // El ESP32 no envió nada reciente: la velocidad real ahora es 0, no "la última que se vio".
-    // Mostrar el dato viejo como si fuera actual sería el bug que estamos arreglando.
-    function renderHeroOffline(latest) {
-      rotorGroup.classList.remove('calmo');
-      rotorGroup.classList.add('stopped');
-      document.getElementById('kmhValue').textContent = '0.00';
-      document.getElementById('tValue').innerHTML = '0.0000<span class="u">s</span>';
-      document.getElementById('omegaValue').innerHTML = '0.00<span class="u">rad/s</span>';
-      document.getElementById('vValue').innerHTML = '0.00<span class="u">m/s</span>';
-      document.getElementById('tempValue').innerHTML = '--<span class="u">°C</span>';
-      document.getElementById('presValue').innerHTML = '--<span class="u">hPa</span>';
+    function updateHli() {
+      const bgt = Number(document.getElementById('bgtInput').value);
+      const rh = Number(document.getElementById('rhInput').value);
+      document.getElementById('bgtVal').textContent = `${bgt} °C`;
+      document.getElementById('rhVal').textContent = `${rh} %`;
 
-      document.getElementById('lastUpdated').textContent = latest
-        ? 'Sin transmitir desde · ' + timePart(latest.recibido_en) + ' · ID #' + latest.id
-        : 'Esperando la primera transmisión del ESP32';
+      if (latestWindMs === null || Number.isNaN(latestWindMs)) return;
 
-      // El HLI no debe alertar con viento de hace horas: vuelve a estado de espera.
-      document.querySelectorAll('.cow-state').forEach(el => el.classList.remove('active'));
-      document.getElementById('cowIdle').classList.add('active');
-      document.getElementById('hliValue').textContent = '--';
-      document.getElementById('hliWS').textContent = '-- m/s';
-      document.getElementById('rhVal').textContent = '-- %';
-      const badge = document.getElementById('hliBadge');
-      badge.className = 'hli-badge idle';
-      badge.textContent = 'Esperando datos';
-      document.getElementById('hliAlertaMini').textContent = 'Esperando datos';
-    }
+      const ws = Math.max(0.1, latestWindMs);
+      document.getElementById('hliWS').textContent = `${ws.toFixed(2)} m/s`;
 
-    function formatAge(ms) {
-      const min = Math.round(ms / 60000);
-      if (min < 60) return min + ' min';
-      const h = Math.floor(min / 60);
-      const m = min % 60;
-      return h + 'h' + (m > 0 ? ' ' + m + 'min' : '');
-    }
+      const hli = bgt < 25
+        ? 10.66 + 0.28 * rh + 1.3 * bgt - ws
+        : 8.62 + 0.38 * rh + 1.55 * bgt - 0.5 * ws + Math.exp(2.4 - ws);
 
-    function renderTable() {
-      const tbody = document.getElementById('tableBody');
-      const pageCount = Math.ceil(state.data.length / state.tablePageSize) || 1;
-      if (state.tablePage > pageCount) state.tablePage = pageCount;
-      const start = (state.tablePage - 1) * state.tablePageSize;
-      const end = start + state.tablePageSize;
-      const rows = state.data.slice().reverse().slice(start, end);
-      tbody.innerHTML = rows.map(d => `
-      <tr>
-        <td>${d.id}</td>
-        <td>${timePart(d.recibido_en)}</td>
-        <td>${d.periodo_s.toFixed(4)}</td>
-        <td>${d.omega_rad_s.toFixed(2)}</td>
-        <td>${d.v_real_m_s.toFixed(2)}</td>
-        <td>${d.km_h.toFixed(2)}</td>
-        <td>${fmtOrDash(d.temperatura_c, 1)}</td>
-        <td>${fmtOrDash(d.presion_hpa, 1)}</td>
-      </tr>`).join('');
-      document.getElementById('countTag').textContent = state.data.length + ' lecturas';
-      const pagination = document.getElementById('tablePagination');
-      pagination.innerHTML = `
-        <button class="tab page-btn" data-page="prev" ${state.tablePage <= 1 ? 'disabled' : ''}>‹ Anterior</button>
-        <span class="page-info">Página ${state.tablePage} de ${pageCount}</span>
-        <button class="tab page-btn" data-page="next" ${state.tablePage >= pageCount ? 'disabled' : ''}>Siguiente ›</button>
-      `;
-    }
-
-
-
-    function calcularHLI(ws, rh, bgt) {
-      if (bgt < 25) return 10.66 + 0.28 * rh + 1.3 * bgt - ws;
-      return 8.62 + 0.38 * rh + 1.55 * bgt - 0.5 * ws + Math.exp(2.4 - ws);
-    }
-
-    function actualizarHLI() {
-      if (state.data.length === 0) return;
-      const N = Math.min(5, state.data.length);
-      const recientes = state.data.slice(-N);
-      const ws = recientes.reduce((sum, d) => sum + d.v_real_m_s, 0) / N;
-      document.getElementById('hliWS').textContent = ws.toFixed(2) + ' m/s';
-
-      const bgt = parseFloat(document.getElementById('bgtInput').value);
-      document.getElementById('bgtVal').textContent = bgt + ' °C';
-
-      // El sensor real es un BMP180: no mide humedad. HR vuelve a ser un valor manual,
-      // igual que BGT, hasta que se sume un sensor que sí la mida.
-      const rh = parseFloat(document.getElementById('rhInput').value);
-      document.getElementById('rhVal').textContent = rh + ' %';
-
-      const hli = calcularHLI(ws, rh, bgt);
       document.getElementById('hliValue').textContent = hli.toFixed(1);
 
-      let kind, texto;
-      if (hli < 75) { kind = 'safe'; texto = 'Zona de confort'; }
-      else if (hli < 96) { kind = 'watch'; texto = 'Zona de atención'; }
-      else { kind = 'danger'; texto = 'Alerta de estrés térmico'; }
-
       const badge = document.getElementById('hliBadge');
-      badge.className = 'hli-badge ' + kind;
-      badge.textContent = texto + ' · HLI ' + hli.toFixed(1);
-      document.getElementById('hliAlertaMini').textContent = texto;
+      const mini = document.getElementById('hliAlertaMini');
+      const cowIds = ['cowIdle', 'cowSafe', 'cowWatch', 'cowDanger'];
+      cowIds.forEach(id => document.getElementById(id).classList.remove('active'));
+      badge.className = 'hli-badge';
 
-      const cowMap = { safe: 'cowSafe', watch: 'cowWatch', danger: 'cowDanger' };
-      document.querySelectorAll('.cow-state').forEach(el => el.classList.remove('active'));
-      document.getElementById(cowMap[kind]).classList.add('active');
+      if (hli < 75) {
+        badge.classList.add('safe');
+        badge.textContent = 'Confort · Seguro';
+        mini.textContent = 'Seguro';
+        document.getElementById('cowSafe').classList.add('active');
+      } else if (hli < 96) {
+        badge.classList.add('watch');
+        badge.textContent = 'Alerta temprana';
+        mini.textContent = 'Precaución';
+        document.getElementById('cowWatch').classList.add('active');
+      } else {
+        badge.classList.add('danger');
+        badge.textContent = 'Estrés calórico alto';
+        mini.textContent = 'Alerta alta';
+        document.getElementById('cowDanger').classList.add('active');
+      }
     }
 
-    async function fetchData() {
-      setStatus('loading', 'Actualizando…');
+    async function fetchReadings() {
+      const rawUrl = urlInput.value.trim() || '/api/lecturas';
+      const separator = rawUrl.includes('?') ? '&' : '?';
+      const endpoint = rawUrl.includes('/ultima') ? rawUrl : `${rawUrl}${separator}limit=200`;
+      const headers = {};
+      if (keyInput.value.trim()) {
+        headers['x-api-key'] = keyInput.value.trim();
+      }
+
+      setStatus('loading', 'Consultando…');
       try {
-        const headers = { 'Accept': 'application/json' };
-        if (state.apiKey) headers['x-api-key'] = state.apiKey;
-
-        const now = Date.now();
-        let desde, hasta;
-        switch (state.timeRange) {
-          case '1h':
-            desde = new Date(now - 3600000).toISOString();
-            break;
-          case '24h':
-            desde = new Date(now - 86400000).toISOString();
-            break;
-          case 'yesterday': {
-            const today = new Date();
-            const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-            const startYesterday = new Date(startToday.getTime() - 86400000);
-            desde = startYesterday.toISOString();
-            hasta = startToday.toISOString();
-            break;
-          }
-          case '7d':
-            desde = new Date(now - 604800000).toISOString();
-            break;
-          // 'all' → no params, keep current behavior
-        }
-        const params = new URLSearchParams();
-        params.set('limit', 1000);
-        if (desde) params.set('desde', desde);
-        if (hasta) params.set('hasta', hasta);
-
-        const res = await fetch(state.url + '?' + params.toString(), { headers });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-
-        const json = await res.json();
-        if (!Array.isArray(json)) throw new Error('Respuesta inesperada del servidor');
-
-        state.data = json.slice().sort((a, b) => a.id - b.id);
-        state.tablePage = 1;
-        renderChart();
-        renderTable();
-
-        if (state.data.length === 0) {
-          showState('<strong>Sin lecturas todavía.</strong>Esperando la primera transmisión del ESP32.', false);
-          setStatus('live', 'Conectado · sin datos');
-          renderHeroOffline(null);
+        const res = await fetch(endpoint, { headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (data && Object.keys(data).length ? [data] : []);
+        if (!rows.length) {
+          setStatus('live', 'Conectado · Sin datos aún');
+          renderDashboard(DEMO_READINGS, true);
           return;
         }
-
-        const latest = state.data[state.data.length - 1];
-        const edadMs = Date.now() - new Date(latest.recibido_en).getTime();
-
-        if (edadMs > state.staleMs) {
-          renderHeroOffline(latest);
-          setStatus('offline', 'ESP32 desconectado · sin transmitir');
-          showState(
-            '<strong>ESP32 desconectado.</strong>Última transmisión real: ' + timePart(latest.recibido_en) +
-            ' · ID #' + latest.id + '. No llegan lecturas nuevas hace ' + formatAge(edadMs) + '.',
-            true
-          );
-        } else {
-          hideState();
-          renderHero(latest);
-          actualizarHLI();
-          setStatus('live', 'En vivo');
-        }
+        setStatus('live', 'En línea');
+        renderDashboard(rows, false);
       } catch (err) {
-        const isCors = err instanceof TypeError;
-        const msg = isCors
-          ? '<strong>No se pudo conectar con el servidor.</strong>Revisa que esté encendido, en la misma red, y que el backend permita peticiones CORS desde este navegador (agrega <code>app.use(cors())</code> en tu Express).'
-          : '<strong>El servidor respondió con un error.</strong>' + err.message;
-        showState(msg, true);
-        setStatus('error', 'Error de conexión');
+        setStatus('offline', 'Sin conexión (demo)');
+        renderDashboard(DEMO_READINGS, true);
       }
     }
 
-    function restartTimer() {
-      if (state.timer) clearInterval(state.timer);
-      if (state.intervalMs > 0) {
-        state.timer = setInterval(fetchData, state.intervalMs);
+    function startPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      fetchReadings();
+      const ms = Number(intervalInput.value);
+      if (ms > 0) {
+        pollTimer = setInterval(fetchReadings, ms);
       }
     }
 
-    document.getElementById('settingsBtn').addEventListener('click', () => {
-      document.getElementById('drawer').classList.toggle('open');
-    });
+    document.getElementById('bgtInput').addEventListener('input', updateHli);
+    document.getElementById('rhInput').addEventListener('input', updateHli);
+    connectBtn.addEventListener('click', startPolling);
 
-    document.getElementById('connectBtn').addEventListener('click', () => {
-      state.url = document.getElementById('urlInput').value.trim();
-      state.apiKey = document.getElementById('keyInput').value.trim();
-      state.intervalMs = parseInt(document.getElementById('intervalInput').value, 10);
-      restartTimer();
-      fetchData();
-    });
-
-    document.getElementById('tablePagination').addEventListener('click', (e) => {
-      const btn = e.target.closest('.page-btn');
-      if (!btn || btn.disabled) return;
-      if (btn.dataset.page === 'prev' && state.tablePage > 1) {
-        state.tablePage--;
-      } else if (btn.dataset.page === 'next') {
-        state.tablePage++;
-      }
-      renderTable();
-    });
-
-    document.getElementById('bgtInput').addEventListener('input', actualizarHLI);
-    document.getElementById('rhInput').addEventListener('input', actualizarHLI);
-
-    // Primera carga
-    fetchData();
-    restartTimer();
+    // Carga inicial con datos de ejemplo para que veas la interfaz al abrir
+    renderDashboard(DEMO_READINGS, true);
+    updateHli();
   </script>
 </body>
 
