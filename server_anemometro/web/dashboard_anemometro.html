@@ -259,6 +259,7 @@
 
     let chart = null;
     let pollTimer = null;
+    let lastValidIdx = -1;
 
     const $ = (id) => document.getElementById(id);
     const pad2 = (n) => String(n).padStart(2, '0');
@@ -384,9 +385,14 @@
             borderColor: '#6FCBD0',
             backgroundColor: grad,
             borderWidth: 3,
-            pointRadius: 3,
-            pointHoverRadius: 5,
+            pointRadius: (c) => (c.dataIndex === lastValidIdx ? 5 : 0),
+            pointBorderWidth: (c) => (c.dataIndex === lastValidIdx ? 3 : 0),
+            pointBorderColor: '#6FCBD0',
             pointBackgroundColor: '#F2EFE6',
+            pointHoverRadius: 6,
+            pointHoverBorderWidth: 3,
+            pointHoverBorderColor: '#6FCBD0',
+            pointHoverBackgroundColor: '#F2EFE6',
             tension: 0.35,
             fill: 'origin',
             spanGaps: false
@@ -406,9 +412,10 @@
               bodyColor: '#F2EFE6',
               borderColor: '#2A4954',
               borderWidth: 1,
+              filter: (item) => item.parsed.y !== null,
               callbacks: {
                 title: (items) => items.length ? items[0].dataset.fullLabels[items[0].dataIndex] : '',
-                label: (c) => c.parsed.y !== null ? `${c.parsed.y.toFixed(1)} km/h (promedio 10 min)` : 'Sin tramo cerrado'
+                label: (c) => `${c.parsed.y.toFixed(1)} km/h (promedio 10 min)`
               }
             }
           },
@@ -434,11 +441,21 @@
       });
 
       const slots = buildSlots();
+      const values = slots.map((t) => (porInicio.has(t) ? porInicio.get(t) : null));
+
+      lastValidIdx = -1;
+      for (let i = values.length - 1; i >= 0; i--) {
+        if (values[i] !== null) {
+          lastValidIdx = i;
+          break;
+        }
+      }
+
       chart.data.labels = slots.map((t) => {
         const d = new Date(t);
         return (d.getMinutes() === 0 && d.getHours() % 3 === 0) ? hm(d) : '';
       });
-      chart.data.datasets[0].data = slots.map((t) => (porInicio.has(t) ? porInicio.get(t) : null));
+      chart.data.datasets[0].data = values;
       chart.data.datasets[0].fullLabels = slots.map((t) => `${hm(new Date(t))} – ${hm(new Date(t + BLOCK_MS))}`);
       chart.update('none');
     }
@@ -449,7 +466,6 @@
     function renderViento(ultima, promedioCerrado, online, edadMs) {
       const instantanea = ultima && ultima.km_h !== null && ultima.km_h !== undefined ? Number(ultima.km_h) : null;
 
-      // Número principal: SOLO promedio de 10 min cerrado. No cambia con lecturas parciales.
       $('windNow').textContent = promedioCerrado !== null ? promedioCerrado.toFixed(1) : '--';
 
       if (!ultima || !ultima.recibido_en) {
