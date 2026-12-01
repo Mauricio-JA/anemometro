@@ -203,7 +203,7 @@
           <path d="M3 12h16a3 3 0 1 1-3 3" />
           <path d="M3 16h7" />
         </svg>
-        Viento · promedio de 10 min
+        Viento · promedio cerrado de 10 min
       </p>
       <div class="wind-now"><span id="windNow">--</span><span class="unit">km/h</span></div>
       <div class="wind-meta" id="windMeta">Esperando datos…</div>
@@ -312,6 +312,14 @@
         return;
       }
 
+      if (!hayValorV) {
+        $('wciValue').textContent = '--';
+        $('vacaState').textContent = '➖';
+        badge.className = 'wci-badge';
+        badge.textContent = 'Esperando primer promedio cerrado de 10 min';
+        return;
+      }
+
       const wc = calcularWCI(Ta, V);
       $('wciValue').textContent = wc.toFixed(1);
       const nivel = nivelEnfriamiento(wc);
@@ -328,7 +336,30 @@
     }
 
     // ============================================================
-    //  Gráfica de tramos de 10 min (los calcula el servidor)
+    //  Solo tramos de 10 min YA CERRADOS (fin <= ahora)
+    // ============================================================
+    function esVentanaCerrada(r, ahoraMs) {
+      if (!r || r.prom_km_h === null || r.prom_km_h === undefined) return false;
+      const inicioMs = new Date(r.inicio).getTime();
+      if (Number.isNaN(inicioMs)) return false;
+      const finMs = r.fin ? new Date(r.fin).getTime() : (inicioMs + BLOCK_MS);
+      return finMs <= ahoraMs;
+    }
+
+    function ventanasCerradas(rows) {
+      const ahoraMs = Date.now();
+      return (Array.isArray(rows) ? rows : [])
+        .filter((r) => esVentanaCerrada(r, ahoraMs))
+        .sort((a, b) => new Date(a.inicio).getTime() - new Date(b.inicio).getTime());
+    }
+
+    function ultimoPromedioCerradoKmh(rows) {
+      const cerradas = ventanasCerradas(rows);
+      return cerradas.length ? Number(cerradas[cerradas.length - 1].prom_km_h) : null;
+    }
+
+    // ============================================================
+    //  Gráfica de tramos cerrados de 10 min
     // ============================================================
     function buildSlots() {
       const nowBlock = Math.floor(Date.now() / BLOCK_MS) * BLOCK_MS;
@@ -353,7 +384,7 @@
             borderColor: '#6FCBD0',
             backgroundColor: grad,
             borderWidth: 3,
-            pointRadius: 0,
+            pointRadius: 3,
             pointHoverRadius: 5,
             pointBackgroundColor: '#F2EFE6',
             tension: 0.35,
@@ -377,7 +408,7 @@
               borderWidth: 1,
               callbacks: {
                 title: (items) => items.length ? items[0].dataset.fullLabels[items[0].dataIndex] : '',
-                label: (c) => `${c.parsed.y.toFixed(1)} km/h`
+                label: (c) => c.parsed.y !== null ? `${c.parsed.y.toFixed(1)} km/h (promedio 10 min)` : 'Sin tramo cerrado'
               }
             }
           },
@@ -398,7 +429,7 @@
 
     function renderChart(rows) {
       const porInicio = new Map();
-      (Array.isArray(rows) ? rows : []).forEach((r) => {
+      ventanasCerradas(rows).forEach((r) => {
         porInicio.set(new Date(r.inicio).getTime(), Number(r.prom_km_h));
       });
 
@@ -412,22 +443,14 @@
       chart.update('none');
     }
 
-    // Promedio del tramo de 10 min más reciente que ya tiene datos. Si no hay ninguno, null.
-    function ultimoPromedioKmh(rows) {
-      const validos = (Array.isArray(rows) ? rows : []).filter((r) => r.prom_km_h !== null && r.prom_km_h !== undefined);
-      return validos.length ? Number(validos[validos.length - 1].prom_km_h) : null;
-    }
-
     // ============================================================
     //  Render general
     // ============================================================
-    function renderViento(ultima, rows, online, edadMs) {
-      const promedio = ultimoPromedioKmh(rows);
+    function renderViento(ultima, promedioCerrado, online, edadMs) {
       const instantanea = ultima && ultima.km_h !== null && ultima.km_h !== undefined ? Number(ultima.km_h) : null;
 
-      // Valor principal: promedio de 10 min. Si todavía no hay tramo cerrado, la última lectura.
-      const principal = promedio !== null ? promedio : instantanea;
-      $('windNow').textContent = online && principal !== null ? principal.toFixed(1) : (online ? '--' : '0.0');
+      // Número principal: SOLO promedio de 10 min cerrado. No cambia con lecturas parciales.
+      $('windNow').textContent = promedioCerrado !== null ? promedioCerrado.toFixed(1) : '--';
 
       if (!ultima || !ultima.recibido_en) {
         $('windMeta').textContent = 'Esperando la primera transmisión del ESP32';
@@ -438,7 +461,8 @@
         ? `ESP32 conectado · última lectura ${timePart(ultima.recibido_en)}`
         : `ESP32 desconectado · sin datos hace ${Math.round(edadMs / 60000)} min`;
       const lineaInstantanea = instantanea !== null ? ` · última lectura: ${instantanea.toFixed(1)} km/h` : '';
-      $('windMeta').textContent = lineaConexion + lineaInstantanea;
+      const lineaTramo = promedioCerrado === null ? ' · esperando completar el primer tramo de 10 min' : '';
+      $('windMeta').textContent = lineaConexion + lineaInstantanea + lineaTramo;
     }
 
     function renderPresion(ultima) {
@@ -449,7 +473,6 @@
     }
 
     function renderTemperatura(ultima) {
-      // Se usa la última lectura válida aunque el ESP32 esté desconectado.
       const temp = ultima && ultima.temperatura_c !== null && ultima.temperatura_c !== undefined
         ? Number(ultima.temperatura_c)
         : null;
@@ -486,16 +509,14 @@
           hideState();
         }
 
+        const promedioCerrado = ultimoPromedioCerradoKmh(rows);
+
         renderChart(rows);
-        renderViento(ultima, rows, online, edadMs);
+        renderViento(ultima, promedioCerrado, online, edadMs);
         const Ta = renderTemperatura(ultima);
         renderPresion(ultima);
 
-        // V: promedio de 10 min; si no hay tramo cerrado, la última lectura instantánea.
-        const promedio = ultimoPromedioKmh(rows);
-        const instantanea = ultima && ultima.km_h !== null && ultima.km_h !== undefined ? Number(ultima.km_h) : null;
-        const V = online ? (promedio !== null ? promedio : (instantanea !== null ? instantanea : 0)) : 0;
-        renderWCI(Ta, V, online);
+        renderWCI(Ta, promedioCerrado ?? 0, promedioCerrado !== null);
       } catch (err) {
         setStatus('error', 'Sin conexión con el servidor');
         showState(`<strong>No se pudo contactar al servidor.</strong>Detalle: ${err.message}.`);
@@ -514,7 +535,7 @@
     }
 
     createChart();
-    startPolling(); // se conecta solo al abrir la página
+    startPolling();
   </script>
 </body>
 
