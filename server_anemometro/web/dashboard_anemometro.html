@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgrOriente · Estación Anemométrica</title>
+  <title>AgrOriente · Viento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -23,759 +23,162 @@
       --paper: #F2EFE6;
       --muted: #8AA0A6;
       --danger: #E2735A;
-      --radius: 14px;
+      --radius: 16px;
       --display: 'Big Shoulders Display', sans-serif;
       --body: 'IBM Plex Sans', sans-serif;
       --mono: 'IBM Plex Mono', monospace;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
 
     body {
       background:
         radial-gradient(900px 500px at 85% -10%, rgba(111, 203, 208, 0.10), transparent),
-        radial-gradient(700px 400px at -10% 10%, rgba(232, 196, 104, 0.08), transparent),
         var(--bg);
       color: var(--paper);
       font-family: var(--body);
       min-height: 100vh;
     }
 
-    a {
-      color: var(--cyan);
-    }
+    .app { max-width: 720px; margin: 0 auto; padding: 26px 18px 60px; }
 
-    :focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    .app {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 28px 20px 70px;
-    }
-
-    /* ---------- Header ---------- */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 28px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 22px;
     }
 
     .eyebrow {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: .18em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin: 0 0 6px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: .18em;
+      color: var(--gold); text-transform: uppercase; margin: 0 0 6px;
     }
 
-    h1 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(28px, 4vw, 42px);
-      margin: 0;
-      line-height: 1;
-      letter-spacing: .01em;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    h1 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 5vw, 42px); margin: 0; line-height: 1; }
 
     .status-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-      transition: background .3s;
-    }
-
-    .dot.live {
-      background: var(--sage);
-      box-shadow: 0 0 0 4px rgba(159, 191, 160, 0.18);
-    }
-
-    .dot.error,
-    .dot.offline {
-      background: var(--danger);
-      box-shadow: 0 0 0 4px rgba(226, 115, 90, 0.18);
-    }
-
-    .dot.loading,
-    .dot.stale {
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(232, 196, 104, 0.18);
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--paper);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-btn:hover {
-      background: var(--panel-soft);
-    }
-
-    /* ---------- Settings drawer ---------- */
-    .drawer {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 24px;
-      display: none;
-      gap: 14px;
-      grid-template-columns: 2fr 1.3fr 1fr auto;
-      align-items: end;
-    }
-
-    .drawer.open {
-      display: grid;
-    }
-
-    .field label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: .05em;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--paper);
-      font-family: var(--mono);
-      font-size: 13px;
-      padding: 9px 10px;
-    }
-
-    .btn {
-      background: var(--gold);
-      color: #1B1402;
-      border: none;
-      border-radius: 8px;
-      font-family: var(--body);
-      font-weight: 600;
-      font-size: 13px;
-      padding: 10px 16px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      filter: brightness(1.08);
-    }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .rotor-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .rotor {
-      transform-origin: 70px 70px;
-      animation: spin var(--spin-duration, 2.2s) linear infinite;
-    }
-
-    .rotor.stopped,
-    .rotor.calmo {
-      animation-play-state: paused;
-    }
-
-    .rotor.stopped {
-      opacity: 0.45;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rotor {
-        animation: none;
-      }
-    }
-
-    .hero-readout .eyebrow {
-      margin-bottom: 2px;
-    }
-
-    .hero-number {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(48px, 9vw, 86px);
-      line-height: .95;
-      color: var(--gold);
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .hero-number span.unit {
-      font-size: .32em;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-weight: 500;
-    }
-
-    .hero-meta {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .hero-meta.stale-warn {
-      color: var(--gold);
-    }
-
-    /* ---------- Stat cards ---------- */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .stat {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-
-    .stat .label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: .04em;
-    }
-
-    .stat .value {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 30px;
-      margin-top: 4px;
-      color: var(--paper);
-    }
-
-    .stat .value .u {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--muted);
-      margin-left: 4px;
-    }
-
-    .stat.t { border-left: 3px solid var(--sage); }
-    .stat.omega { border-left: 3px solid var(--cyan); }
-    .stat.v { border-left: 3px solid var(--gold); }
-    .stat.temp { border-left: 3px solid var(--danger); }
-    .stat.pres { border-left: 3px solid var(--gold); }
-
-    /* ---------- 10-min iOS Weather split layout ---------- */
-    .tenmin-grid {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 18px;
-      margin-bottom: 24px;
-      align-items: stretch;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: background .3s; }
+    .dot.live { background: var(--sage); box-shadow: 0 0 0 4px rgba(159, 191, 160, 0.18); }
+    .dot.offline, .dot.error { background: var(--danger); box-shadow: 0 0 0 4px rgba(226, 115, 90, 0.18); }
+    .dot.loading { background: var(--gold); box-shadow: 0 0 0 4px rgba(232, 196, 104, 0.18); }
 
     .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
     }
 
-    .tenmin-grid .card {
-      margin-bottom: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .card-title {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: .03em; margin: 0;
     }
 
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+    /* ---------- Viento ---------- */
+    .wind-now {
+      display: flex; align-items: baseline; gap: 8px; margin-top: 14px;
+      font-family: var(--display); font-weight: 800; font-size: clamp(58px, 12vw, 84px);
+      line-height: .95; color: var(--paper);
     }
 
-    .card-head h2 {
-      font-family: var(--body);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      margin: 0;
+    .wind-now .unit { font-family: var(--mono); font-size: 16px; font-weight: 500; color: var(--muted); }
+
+    .wind-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+    .chart-wrap { position: relative; height: 240px; margin-top: 16px; }
+
+    /* ---------- Aviso ---------- */
+    .state-box {
+      background: var(--panel); border: 1px dashed rgba(226, 115, 90, 0.55);
+      border-radius: var(--radius); padding: 16px 20px; margin-bottom: 18px;
+      text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5;
     }
 
-    .ios-legend {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
+    .state-box strong { display: block; color: var(--paper); font-size: 16px; margin-bottom: 4px; }
+
+    /* ---------- Ambiente ---------- */
+    .stats { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    .stats.two { grid-template-columns: 1fr 1fr; }
+
+    .stat { background: var(--panel-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .stat .label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+    .stat .value { font-family: var(--display); font-weight: 700; font-size: 34px; margin-top: 4px; }
+    .stat .value .u { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-left: 4px; }
+
+    /* ---------- WCI ---------- */
+    .wci-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-top: 14px;
     }
 
-    .ios-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .wci-value {
+      display: flex; align-items: baseline; gap: 8px;
+      font-family: var(--display); font-weight: 800; font-size: clamp(54px, 10vw, 76px);
+      line-height: .95; color: var(--cyan);
     }
 
-    .swatch-avg {
-      width: 14px;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--cyan);
-      display: inline-block;
-    }
+    .wci-value .u { font-family: var(--mono); font-size: 16px; font-weight: 500; color: var(--muted); }
 
-    .swatch-gust {
-      width: 14px;
-      height: 3px;
-      border-radius: 2px;
-      background: rgba(232, 196, 104, 0.55);
-      display: inline-block;
-    }
-
-    .chart-wrap {
+    .vaca-wrap {
       position: relative;
-      height: 260px;
-      flex: 1;
-      min-height: 230px;
-    }
-
-    .latest-10m-main {
-      background: linear-gradient(160deg, rgba(111, 203, 208, 0.12), rgba(14, 27, 34, 0.45));
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .latest-10m-big {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(44px, 6vw, 66px);
-      line-height: .95;
-      color: var(--cyan);
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .latest-10m-big .u {
-      font-family: var(--mono);
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .latest-10m-sub {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--paper);
-      margin-top: 8px;
-    }
-
-    .latest-10m-window {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .mini-10m-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .mini-box {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .mini-box .m-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-
-    .mini-box .m-val {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 24px;
-      color: var(--paper);
-      margin-top: 2px;
-    }
-
-    .mini-box .m-val .u {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      margin-left: 3px;
-    }
-
-    /* ---------- Table ---------- */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--mono);
-      font-size: 13px;
-    }
-
-    th {
-      text-align: left;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line);
-      font-weight: 500;
-    }
-
-    td {
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      color: var(--paper);
-    }
-
-    .count-tag {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* ---------- HLI ---------- */
-    .flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .flow-node {
-      background: var(--panel-soft);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 12px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .flow-node .tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: .07em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .flow-node .big {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 20px;
-      color: var(--paper);
-      line-height: 1.05;
-    }
-
-    .flow-node.ws .big {
-      color: var(--cyan);
-    }
-
-    .flow-node.alerta .big {
-      font-size: 15px;
-      font-weight: 600;
-      font-family: var(--body);
-    }
-
-    .flow-arrow {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 24px;
-    }
-
-    .hli-formula {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--muted);
+      width: 84px;
+      height: 84px;
       background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 16px;
-      line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .hli-formula .ws-hl {
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    .hli-formula .note {
-      display: block;
-      margin-top: 8px;
-      opacity: .75;
-      font-size: 12px;
-    }
-
-    .hli-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .slider-field label {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      margin-bottom: 8px;
-    }
-
-    .slider-field label .sim {
-      color: var(--gold);
-      text-transform: none;
-      letter-spacing: 0;
-      font-style: italic;
-    }
-
-    .slider-field label .val {
-      color: var(--paper);
-      font-size: 13px;
-      text-transform: none;
-    }
-
-    .slider-field input[type=range] {
-      width: 100%;
-      accent-color: var(--gold);
-    }
-
-    .hli-result {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-    }
-
-    .hli-number {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(40px, 6vw, 64px);
-      line-height: 1;
-      color: var(--paper);
-    }
-
-    .hli-number .u {
-      font-family: var(--mono);
-      font-size: 14px;
-      color: var(--muted);
-      margin-left: 8px;
-    }
-
-    .hli-badge {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 11px 20px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      white-space: nowrap;
-    }
-
-    .hli-badge.safe {
-      background: rgba(159, 191, 160, 0.16);
-      color: var(--sage);
-      border: 1px solid rgba(159, 191, 160, 0.45);
-    }
-
-    .hli-badge.watch {
-      background: rgba(232, 196, 104, 0.16);
-      color: var(--gold);
-      border: 1px solid rgba(232, 196, 104, 0.45);
-    }
-
-    .hli-badge.danger {
-      background: rgba(226, 115, 90, 0.18);
-      color: var(--danger);
-      border: 1px solid rgba(226, 115, 90, 0.5);
-    }
-
-    .hli-badge.idle {
-      background: rgba(138, 160, 166, 0.14);
-      color: var(--muted);
-      border: 1px solid var(--line);
-    }
-
-    .cow-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .cow-face-box {
-      position: relative;
-      width: 176px;
-      height: 112px;
+    .vaca-icon {
+      font-size: 46px;
+      line-height: 1;
+      user-select: none;
     }
 
-    .cow-state {
-      display: none;
+    .vaca-state {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 176px;
-      height: 112px;
+      right: -4px;
+      top: -4px;
+      font-size: 24px;
+      line-height: 1;
+      background: var(--panel);
+      border-radius: 50%;
+      padding: 4px;
+      border: 1px solid var(--line);
+      user-select: none;
     }
 
-    .cow-state.active {
-      display: block;
+    .wci-badge {
+      display: inline-block; margin-top: 14px; padding: 9px 16px; border-radius: 999px;
+      font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
     }
 
-    footer {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      opacity: .75;
-      margin-top: 10px;
+    .wci-badge.active { color: var(--sage); border-color: rgba(159, 191, 160, 0.5); background: rgba(159, 191, 160, 0.12); }
+    .wci-badge.demo { color: var(--gold); border-color: rgba(232, 196, 104, 0.5); background: rgba(232, 196, 104, 0.10); }
+
+    .wci-inputs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;
     }
 
-    @media (max-width: 860px) {
-      .tenmin-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .wci-input { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .wci-input .label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .wci-input .val { font-family: var(--display); font-weight: 700; font-size: 24px; margin-top: 2px; }
+    .wci-input .val .u { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 3px; }
+
+    .wci-note { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 16px 0 0; }
+
+    footer { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; opacity: .7; margin-top: 8px; }
 
     @media (max-width: 640px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .rotor-wrap {
-        justify-content: center;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .drawer {
-        grid-template-columns: 1fr;
-      }
-
-      .chart-wrap {
-        height: 220px;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .flow {
-        grid-template-columns: 1fr;
-      }
-
-      .flow-arrow {
-        transform: rotate(90deg);
-      }
-
-      .hli-controls {
-        grid-template-columns: 1fr;
-      }
+      .chart-wrap { height: 200px; }
+      .wci-inputs { grid-template-columns: 1fr; }
+      .stats.two { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -786,631 +189,332 @@
     <header>
       <div>
         <p class="eyebrow">AgrOriente · UNIFRANZ</p>
-        <h1>Estación Anemométrica</h1>
+        <h1>Viento</h1>
       </div>
-      <div class="header-right">
-        <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">Sin conectar</span></div>
-        <button class="icon-btn" id="settingsBtn" title="Configuración" aria-label="Configuración">⚙</button>
-      </div>
+      <div class="status-pill"><span class="dot loading" id="statusDot"></span><span id="statusText">Conectando…</span></div>
     </header>
 
-    <div class="drawer" id="drawer">
-      <div class="field">
-        <label for="urlInput">URL base de la API</label>
-        <input id="urlInput" type="text" value="/api/lecturas">
-      </div>
-      <div class="field">
-        <label for="keyInput">API key (opcional)</label>
-        <input id="keyInput" type="text" placeholder="solo si el endpoint la exige">
-      </div>
-      <div class="field">
-        <label for="intervalInput">Auto-actualizar</label>
-        <select id="intervalInput">
-          <option value="0">Desactivado</option>
-          <option value="3000">Cada 3 s</option>
-          <option value="5000" selected>Cada 5 s</option>
-          <option value="10000">Cada 10 s</option>
-          <option value="30000">Cada 30 s</option>
-        </select>
-      </div>
-      <button class="btn" id="connectBtn">Conectar</button>
-    </div>
+    <div class="state-box" id="stateBox" style="display:none;"></div>
 
-    <!-- HERO -->
-    <div class="hero" id="hero">
-      <div class="rotor-wrap">
-        <svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
-          <g class="rotor stopped" id="rotorGroup">
-            <circle cx="70" cy="70" r="5" fill="var(--paper)" />
-            <g>
-              <line x1="70" y1="70" x2="70" y2="22" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" />
-              <circle cx="70" cy="18" r="11" fill="var(--gold)" />
-            </g>
-            <g transform="rotate(120 70 70)">
-              <line x1="70" y1="70" x2="70" y2="22" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" />
-              <circle cx="70" cy="18" r="11" fill="var(--gold)" />
-            </g>
-            <g transform="rotate(240 70 70)">
-              <line x1="70" y1="70" x2="70" y2="22" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" />
-              <circle cx="70" cy="18" r="11" fill="var(--gold)" />
-            </g>
-          </g>
+    <section class="card">
+      <p class="card-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 8h11a3 3 0 1 0-3-3" />
+          <path d="M3 12h16a3 3 0 1 1-3 3" />
+          <path d="M3 16h7" />
         </svg>
-      </div>
-      <div class="hero-readout">
-        <p class="eyebrow">Velocidad actual del viento</p>
-        <div class="hero-number"><span id="kmhValue">--</span><span class="unit">km/h</span></div>
-        <p class="hero-meta" id="lastUpdated">Esperando datos del servidor…</p>
-      </div>
-    </div>
+        Viento · promedio de 10 min
+      </p>
+      <div class="wind-now"><span id="windNow">--</span><span class="unit">km/h</span></div>
+      <div class="wind-meta" id="windMeta">Esperando datos…</div>
+      <div class="chart-wrap"><canvas id="windChart"></canvas></div>
+    </section>
 
-    <!-- STATS -->
-    <div class="stats">
-      <div class="stat t">
-        <div class="label">Período · T</div>
-        <div class="value" id="tValue">--<span class="u">s</span></div>
-      </div>
-      <div class="stat omega">
-        <div class="label">Vel. angular · ω</div>
-        <div class="value" id="omegaValue">--<span class="u">rad/s</span></div>
-      </div>
-      <div class="stat v">
-        <div class="label">Vel. tangencial · v</div>
-        <div class="value" id="vValue">--<span class="u">m/s</span></div>
-      </div>
-    </div>
-
-    <!-- VENTANA DE 10 MINUTOS: GRÁFICO IOS A LA IZQUIERDA + PROMEDIO ÚLTIMOS 10 MIN A LA DERECHA -->
-    <div class="tenmin-grid">
-      <div class="card">
-        <div class="card-head">
-          <h2>Ventanas de 10 min · Estilo Clima iOS</h2>
-          <div class="ios-legend">
-            <span><i class="swatch-avg"></i>Promedio 10 min</span>
-            <span><i class="swatch-gust"></i>Ráfaga máx.</span>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="iosWindChart"></canvas>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2>Último periodo · 10 min</h2>
-        </div>
-
-        <div class="latest-10m-main">
-          <span class="eyebrow" style="margin-bottom:0;">Promedio de viento (10 min)</span>
-          <div class="latest-10m-big">
-            <span id="avg10Kmh">--</span>
-            <span class="u">km/h</span>
-          </div>
-          <div class="latest-10m-sub" id="avg10Ms">Equivalente: -- m/s</div>
-          <div class="latest-10m-window" id="window10Label">Sin ventana registrada</div>
-        </div>
-
-        <div class="mini-10m-grid">
-          <div class="mini-box">
-            <div class="m-label">Ráfaga máx. (10m)</div>
-            <div class="m-val" id="gust10Kmh">--<span class="u">km/h</span></div>
-          </div>
-          <div class="mini-box">
-            <div class="m-label">Muestras en bloque</div>
-            <div class="m-val" id="samples10Count">--<span class="u">lec</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RESUMEN DE VENTANAS DE 10 MINUTOS -->
-    <div class="card">
-      <div class="card-head">
-        <h2>Historial consolidado en bloques de 10 minutos</h2>
-        <span class="count-tag" id="windowsCount">0 bloques</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Bloque (10 min)</th>
-              <th>Prom. (km/h)</th>
-              <th>Prom. (m/s)</th>
-              <th>Ráfaga (km/h)</th>
-              <th>Muestras</th>
-            </tr>
-          </thead>
-          <tbody id="windowsTableBody">
-            <tr>
-              <td colspan="5" style="color: var(--muted); text-align: center;">Sin datos disponibles</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- STATS AMBIENTALES (BMP180 / BMP280) -->
-    <p class="eyebrow" style="margin: 4px 0 10px;">Sensor ambiental · BMP180 / BMP280</p>
-    <div class="stats" style="grid-template-columns: repeat(2, 1fr);">
-      <div class="stat temp">
-        <div class="label">Temperatura</div>
+    <div class="stats two">
+      <div class="stat">
+        <div class="label">Temperatura del aire</div>
         <div class="value" id="tempValue">--<span class="u">°C</span></div>
       </div>
-      <div class="stat pres">
+      <div class="stat">
         <div class="label">Presión atmosférica</div>
         <div class="value" id="presValue">--<span class="u">hPa</span></div>
       </div>
     </div>
 
-    <!-- HLI: DEL VIENTO A LA ALERTA -->
-    <div class="card">
-      <div class="card-head">
-        <h2>Del viento a la alerta · Índice de Carga Calórica (HLI)</h2>
+    <section class="card">
+      <p class="card-title">Índice de enfriamiento por viento (WCI)</p>
+      <div class="wci-header">
+        <div class="wci-value"><span id="wciValue">--</span><span class="u">°C</span></div>
+        <div class="vaca-wrap" aria-label="Estado térmico del ganado">
+          <span class="vaca-icon">🐄</span>
+          <span class="vaca-state" id="vacaState">➖</span>
+        </div>
       </div>
+      <div><span class="wci-badge" id="wciBadge">Esperando datos</span></div>
 
-      <div class="flow">
-        <div class="flow-node">
-          <span class="tag">Sensor</span>
-          <span class="big">Anemómetro</span>
+      <div class="wci-inputs">
+        <div class="wci-input">
+          <div class="label">Temperatura del aire (Tₐ)</div>
+          <div class="val" id="wciTa">--<span class="u">°C</span></div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node ws">
-          <span class="tag">Viento real · prom. 10 min</span>
-          <span class="big" id="hliWS">-- m/s</span>
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node">
-          <span class="tag">Fórmula validada</span>
-          <span class="big">HLI</span>
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node alerta">
-          <span class="tag">Resultado</span>
-          <span class="big" id="hliAlertaMini">Sin lectura</span>
+        <div class="wci-input">
+          <div class="label">Viento, promedio 10 min (V)</div>
+          <div class="val" id="wciV">--<span class="u">km/h</span></div>
         </div>
       </div>
 
-      <div class="hli-formula">
-        Si BGT &lt; 25°C&nbsp;&nbsp;HLI = 10.66 + 0.28·HR + 1.3·BGT − <span class="ws-hl">WS</span><br>
-        Si BGT ≥ 25°C&nbsp;&nbsp;HLI = 8.62 + 0.38·HR + 1.55·BGT − 0.5·<span class="ws-hl">WS</span> +
-        e<sup>(2.4−WS)</sup>
-        <span class="note">WS = viento real en m/s · HR = humedad relativa (%) · BGT = temperatura de globo negro (°C). Fórmula: Gaughan et al., 2008.</span>
-      </div>
+      <p class="wci-note">
+        El viento que pasa sobre la piel retira el aire tibio que la rodea por convección forzada, así que la sensación térmica baja más de lo que indica el termómetro. El valor se calcula con la fórmula del Servicio Meteorológico Nacional de EE. UU. (NWS) y Environment Canada.
+      </p>
+    </section>
 
-      <div class="hli-controls">
-        <div class="slider-field">
-          <label>Temp. de globo negro (BGT) <span class="sim">manual</span> <span class="val" id="bgtVal">32 °C</span></label>
-          <input type="range" id="bgtInput" min="15" max="45" step="1" value="32">
-        </div>
-        <div class="slider-field">
-          <label>Humedad relativa (HR) <span class="sim">manual</span> <span class="val" id="rhVal">65 %</span></label>
-          <input type="range" id="rhInput" min="20" max="100" step="1" value="65">
-        </div>
-      </div>
-
-      <div class="hli-result">
-        <div class="cow-wrap">
-          <p class="eyebrow" style="margin-bottom:0;">Estado del hato</p>
-          <div class="cow-face-box">
-            <svg id="cowIdle" class="cow-state active" viewBox="0 0 220 140">
-              <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--muted)" opacity="0.13" />
-              <ellipse cx="110" cy="132" rx="85" ry="7" fill="var(--bg)" opacity="0.35" />
-              <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <path d="M62 52 q-22 12 -28 50" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" />
-              <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <circle cx="185" cy="56" r="2.2" fill="var(--bg)" />
-              <circle cx="196" cy="56" r="2.2" fill="var(--bg)" />
-              <text x="198" y="24" font-family="monospace" font-size="12" fill="var(--muted)">zZ</text>
-            </svg>
-            <svg id="cowSafe" class="cow-state" viewBox="0 0 220 140">
-              <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--sage)" opacity="0.15" />
-              <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <path d="M181 55 q4 -6 8 0" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M193 55 q4 -6 8 0" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M187 67 q6 4 12 0" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
-            <svg id="cowWatch" class="cow-state" viewBox="0 0 220 140">
-              <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--gold)" opacity="0.15" />
-              <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <circle cx="184" cy="56" r="2.5" fill="var(--bg)" />
-              <circle cx="196" cy="56" r="2.5" fill="var(--bg)" />
-              <line x1="181" y1="50" x2="187" y2="52" stroke="var(--bg)" stroke-width="2.2" />
-              <line x1="201" y1="50" x2="195" y2="52" stroke="var(--bg)" stroke-width="2.2" />
-            </svg>
-            <svg id="cowDanger" class="cow-state" viewBox="0 0 220 140">
-              <ellipse cx="115" cy="76" rx="100" ry="52" fill="var(--danger)" opacity="0.18" />
-              <rect x="58" y="92" width="12" height="34" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="84" y="95" width="12" height="31" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <ellipse cx="122" cy="70" rx="64" ry="33" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5" />
-              <rect x="150" y="93" width="12" height="33" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <rect x="172" y="96" width="12" height="30" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2" />
-              <circle cx="190" cy="58" r="22" fill="var(--paper)" stroke="var(--danger)" stroke-width="2.5" />
-              <circle cx="184" cy="56" r="2.8" fill="var(--danger)" />
-              <circle cx="196" cy="56" r="2.8" fill="var(--danger)" />
-              <path d="M185 68 q6 -4 12 0" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round" />
-            </svg>
-          </div>
-        </div>
-
-        <div>
-          <span class="eyebrow" style="margin-bottom:4px;">Índice HLI calculado</span>
-          <div class="hli-number"><span id="hliValue">--</span><span class="u">pts</span></div>
-        </div>
-
-        <div class="hli-badge idle" id="hliBadge">Sin lectura</div>
-      </div>
-    </div>
-
-    <footer>AgrOriente · Ventanas meteorológicas de 10 minutos · Santa Cruz de la Sierra</footer>
+    <footer>AgrOriente · Santa Cruz de la Sierra</footer>
   </div>
 
   <script>
-    const STALE_SECONDS = 90;
-    const BLOQUES_10MIN = 36;
+    const POLL_MS = 10000;           // cada cuánto se consulta el servidor
+    const STALE_MS = 90000;          // más de 90 s sin lecturas = ESP32 desconectado
+    const BLOQUES = 144;             // 24 h de tramos de 10 min
+    const BLOCK_MS = 10 * 60 * 1000;
 
+    let chart = null;
     let pollTimer = null;
-    let windChart = null;
-    let latestWindMs = null;
 
-    const settingsBtn = document.getElementById('settingsBtn');
-    const drawer = document.getElementById('drawer');
-    const connectBtn = document.getElementById('connectBtn');
-    const urlInput = document.getElementById('urlInput');
-    const keyInput = document.getElementById('keyInput');
-    const intervalInput = document.getElementById('intervalInput');
+    const $ = (id) => document.getElementById(id);
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const hm = (d) => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    const timePart = (iso) => {
+      const d = new Date(iso);
+      return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)} ${hm(d)}`;
+    };
 
-    settingsBtn.addEventListener('click', () => drawer.classList.toggle('open'));
-
-    function setStatus(state, text) {
-      const dot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-      dot.className = 'dot ' + state;
-      statusText.textContent = text;
+    function setStatus(kind, text) {
+      $('statusDot').className = 'dot ' + kind;
+      $('statusText').textContent = text;
     }
 
-    function updateRotor(kmh, isStale) {
-      const rotor = document.getElementById('rotorGroup');
-      if (isStale || kmh === null || Number.isNaN(kmh) || kmh <= 0.4) {
-        rotor.classList.add('calmo');
-        rotor.classList.remove('stopped');
+    function showState(html) {
+      $('stateBox').innerHTML = html;
+      $('stateBox').style.display = 'block';
+    }
+
+    function hideState() {
+      $('stateBox').style.display = 'none';
+    }
+
+    // ============================================================
+    //  Índice de enfriamiento por viento (NWS / Environment Canada)
+    //  Ta en °C, V en km/h.
+    // ============================================================
+    function calcularWCI(Ta, V) {
+      if (V <= 4.8) return Ta;
+      const f = Math.pow(V, 0.16);
+      return 13.12 + 0.6215 * Ta - 11.37 * f + 0.3965 * Ta * f;
+    }
+
+    function nivelEnfriamiento(wc) {
+      if (wc >= 0) return 'leve';
+      if (wc >= -10) return 'moderado';
+      return 'intenso';
+    }
+
+    function renderWCI(Ta, V, hayValorV) {
+      $('wciTa').innerHTML = `${Ta === null ? '--' : Ta.toFixed(1)}<span class="u">°C</span>`;
+      $('wciV').innerHTML = `${hayValorV ? V.toFixed(1) : '--'}<span class="u">km/h</span>`;
+
+      const badge = $('wciBadge');
+
+      if (Ta === null) {
+        $('wciValue').textContent = '--';
+        $('vacaState').textContent = '➖';
+        badge.className = 'wci-badge';
+        badge.textContent = 'Sin lectura de temperatura del sensor';
         return;
       }
-      rotor.classList.remove('stopped', 'calmo');
-      const duration = Math.max(0.25, Math.min(4.5, 18 / kmh));
-      rotor.style.setProperty('--spin-duration', duration.toFixed(2) + 's');
-    }
 
-    function getBaseApiUrl() {
-      const raw = (urlInput.value || '/api/lecturas').trim().replace(/\/+$/, '');
-      if (raw.endsWith('/ventanas')) return raw.slice(0, -'/ventanas'.length);
-      if (raw.endsWith('/ultima')) return raw.slice(0, -'/ultima'.length);
-      return raw;
-    }
+      const wc = calcularWCI(Ta, V);
+      $('wciValue').textContent = wc.toFixed(1);
+      const nivel = nivelEnfriamiento(wc);
+      $('vacaState').textContent = { leve: '✅', moderado: '🥶', intenso: '❄️' }[nivel];
 
-    function formatWindowLabel(inicioIso) {
-      const d = new Date(inicioIso);
-      if (Number.isNaN(d.getTime())) return 'Ventana 10 min';
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      const end = new Date(d.getTime() + 10 * 60 * 1000);
-      const ehh = String(end.getHours()).padStart(2, '0');
-      const emm = String(end.getMinutes()).padStart(2, '0');
-      return `${hh}:${mm}–${ehh}:${emm}`;
-    }
-
-    function renderIosChart(windows) {
-      const ctx = document.getElementById('iosWindChart').getContext('2d');
-      const labels = windows.map(w => formatWindowLabel(w.inicio));
-      const avgData = windows.map(w => Number(w.prom_km_h ?? 0).toFixed(1));
-      const gustData = windows.map(w => Number(w.max_km_h ?? 0).toFixed(1));
-
-      const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-      gradient.addColorStop(0, 'rgba(111, 203, 208, 0.36)');
-      gradient.addColorStop(1, 'rgba(111, 203, 208, 0.01)');
-
-      if (windChart) {
-        windChart.destroy();
+      const enRango = Ta <= 10 && V > 4.8;
+      if (enRango) {
+        badge.className = 'wci-badge active';
+        badge.textContent = `En rango meteorológico activo · enfriamiento ${nivel}`;
+      } else {
+        badge.className = 'wci-badge demo';
+        badge.textContent = 'Fuera de rango frío (Tₐ ≤ 10 °C, V > 4.8 km/h) · Modo demostración';
       }
+    }
 
-      windChart = new Chart(ctx, {
+    // ============================================================
+    //  Gráfica de tramos de 10 min (los calcula el servidor)
+    // ============================================================
+    function buildSlots() {
+      const nowBlock = Math.floor(Date.now() / BLOCK_MS) * BLOCK_MS;
+      const slots = [];
+      for (let i = BLOQUES - 1; i >= 0; i--) slots.push(nowBlock - i * BLOCK_MS);
+      return slots;
+    }
+
+    function createChart() {
+      const ctx = $('windChart').getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 240);
+      grad.addColorStop(0, 'rgba(111, 203, 208, 0.35)');
+      grad.addColorStop(1, 'rgba(111, 203, 208, 0.01)');
+
+      chart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels,
-          datasets: [
-            {
-              label: 'Ráfaga máx. (km/h)',
-              data: gustData,
-              borderColor: 'rgba(232, 196, 104, 0.45)',
-              backgroundColor: 'rgba(232, 196, 104, 0.08)',
-              borderWidth: 2,
-              borderDash: [4, 4],
-              pointRadius: 3,
-              pointBackgroundColor: 'rgba(232, 196, 104, 0.65)',
-              tension: 0.35,
-              fill: '+1'
-            },
-            {
-              label: 'Promedio 10 min (km/h)',
-              data: avgData,
-              borderColor: '#6FCBD0',
-              backgroundColor: gradient,
-              borderWidth: 3,
-              pointRadius: 4,
-              pointHoverRadius: 6,
-              pointBackgroundColor: '#F2EFE6',
-              pointBorderColor: '#6FCBD0',
-              pointBorderWidth: 2,
-              tension: 0.35,
-              fill: 'origin'
-            }
-          ]
+          labels: [],
+          datasets: [{
+            data: [],
+            fullLabels: [],
+            borderColor: '#6FCBD0',
+            backgroundColor: grad,
+            borderWidth: 3,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#F2EFE6',
+            tension: 0.35,
+            fill: 'origin',
+            spanGaps: false
+          }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: {
-            mode: 'index',
-            intersect: false
-          },
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { display: false },
             tooltip: {
+              displayColors: false,
               backgroundColor: '#0E1B22',
               titleColor: '#F2EFE6',
               bodyColor: '#F2EFE6',
               borderColor: '#2A4954',
-              borderWidth: 1
+              borderWidth: 1,
+              callbacks: {
+                title: (items) => items.length ? items[0].dataset.fullLabels[items[0].dataIndex] : '',
+                label: (c) => `${c.parsed.y.toFixed(1)} km/h`
+              }
             }
           },
           scales: {
             x: {
-              ticks: { color: '#8AA0A6', font: { family: 'IBM Plex Mono', size: 11 } },
-              grid: { color: 'rgba(138, 160, 166, 0.10)' }
+              grid: { display: false },
+              ticks: { color: '#8AA0A6', font: { family: 'IBM Plex Mono', size: 11 }, autoSkip: false, maxRotation: 0 }
             },
             y: {
               beginAtZero: true,
-              ticks: {
-                color: '#8AA0A6',
-                font: { family: 'IBM Plex Mono', size: 11 },
-                callback: v => v + ' km/h'
-              },
-              grid: { color: 'rgba(138, 160, 166, 0.12)' }
+              grid: { color: 'rgba(138, 160, 166, 0.12)' },
+              ticks: { color: '#8AA0A6', font: { family: 'IBM Plex Mono', size: 11 } }
             }
           }
         }
       });
     }
 
-    function clearDisplay(statusMode, statusLabel, metaText) {
-      setStatus(statusMode, statusLabel);
-      document.getElementById('kmhValue').textContent = '--';
-      const metaEl = document.getElementById('lastUpdated');
-      metaEl.textContent = metaText;
-      metaEl.classList.remove('stale-warn');
-
-      document.getElementById('tValue').innerHTML = `--<span class="u">s</span>`;
-      document.getElementById('omegaValue').innerHTML = `--<span class="u">rad/s</span>`;
-      document.getElementById('vValue').innerHTML = `--<span class="u">m/s</span>`;
-      document.getElementById('tempValue').innerHTML = `--<span class="u">°C</span>`;
-      document.getElementById('presValue').innerHTML = `--<span class="u">hPa</span>`;
-
-      document.getElementById('avg10Kmh').textContent = '--';
-      document.getElementById('avg10Ms').textContent = 'Equivalente: -- m/s';
-      document.getElementById('window10Label').textContent = 'Sin ventana registrada';
-      document.getElementById('gust10Kmh').innerHTML = `--<span class="u">km/h</span>`;
-      document.getElementById('samples10Count').innerHTML = `--<span class="u">lec</span>`;
-      document.getElementById('windowsCount').textContent = '0 bloques';
-      document.getElementById('windowsTableBody').innerHTML =
-        `<tr><td colspan="5" style="color: var(--muted); text-align: center;">Sin datos disponibles</td></tr>`;
-
-      latestWindMs = null;
-      document.getElementById('hliWS').textContent = '-- m/s';
-      document.getElementById('hliValue').textContent = '--';
-      document.getElementById('hliAlertaMini').textContent = 'Sin lectura';
-      const badge = document.getElementById('hliBadge');
-      badge.className = 'hli-badge idle';
-      badge.textContent = 'Sin lectura';
-      ['cowIdle', 'cowSafe', 'cowWatch', 'cowDanger'].forEach((id, idx) => {
-        document.getElementById(id).classList.toggle('active', idx === 0);
+    function renderChart(rows) {
+      const porInicio = new Map();
+      (Array.isArray(rows) ? rows : []).forEach((r) => {
+        porInicio.set(new Date(r.inicio).getTime(), Number(r.prom_km_h));
       });
 
-      updateRotor(null, true);
-      renderIosChart([]);
+      const slots = buildSlots();
+      chart.data.labels = slots.map((t) => {
+        const d = new Date(t);
+        return (d.getMinutes() === 0 && d.getHours() % 3 === 0) ? hm(d) : '';
+      });
+      chart.data.datasets[0].data = slots.map((t) => (porInicio.has(t) ? porInicio.get(t) : null));
+      chart.data.datasets[0].fullLabels = slots.map((t) => `${hm(new Date(t))} – ${hm(new Date(t + BLOCK_MS))}`);
+      chart.update('none');
     }
 
-    function renderFromBackend(latest, windows) {
-      const hasLatest = latest && Object.keys(latest).length > 0;
-      const hasWindows = Array.isArray(windows) && windows.length > 0;
+    // Promedio del tramo de 10 min más reciente que ya tiene datos. Si no hay ninguno, null.
+    function ultimoPromedioKmh(rows) {
+      const validos = (Array.isArray(rows) ? rows : []).filter((r) => r.prom_km_h !== null && r.prom_km_h !== undefined);
+      return validos.length ? Number(validos[validos.length - 1].prom_km_h) : null;
+    }
 
-      if (!hasLatest && !hasWindows) {
-        clearDisplay('live', 'En línea · Sin datos', 'Aún no hay lecturas registradas en la base de datos.');
+    // ============================================================
+    //  Render general
+    // ============================================================
+    function renderViento(ultima, rows, online, edadMs) {
+      const promedio = ultimoPromedioKmh(rows);
+      const instantanea = ultima && ultima.km_h !== null && ultima.km_h !== undefined ? Number(ultima.km_h) : null;
+
+      // Valor principal: promedio de 10 min. Si todavía no hay tramo cerrado, la última lectura.
+      const principal = promedio !== null ? promedio : instantanea;
+      $('windNow').textContent = online && principal !== null ? principal.toFixed(1) : (online ? '--' : '0.0');
+
+      if (!ultima || !ultima.recibido_en) {
+        $('windMeta').textContent = 'Esperando la primera transmisión del ESP32';
         return;
       }
 
-      let isStale = false;
-      let ageSec = null;
-      const metaEl = document.getElementById('lastUpdated');
-
-      if (hasLatest && latest.recibido_en) {
-        const ts = new Date(latest.recibido_en).getTime();
-        if (!Number.isNaN(ts)) {
-          ageSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-          isStale = ageSec > STALE_SECONDS;
-        }
-      }
-
-      if (isStale) {
-        setStatus('stale', `ESP32 inactivo (${ageSec}s)`);
-        metaEl.textContent = `Última lectura hace ${ageSec} s (${new Date(latest.recibido_en).toLocaleTimeString()}) · ESP32 sin reportar`;
-        metaEl.classList.add('stale-warn');
-      } else {
-        setStatus('live', 'En línea');
-        metaEl.textContent = hasLatest && latest.recibido_en
-          ? `Última lectura: ${new Date(latest.recibido_en).toLocaleTimeString()}`
-          : 'Datos recibidos del servidor';
-        metaEl.classList.remove('stale-warn');
-      }
-
-      if (hasLatest) {
-        const kmh = Number(latest.km_h ?? (Number(latest.v_real_m_s || 0) * 3.6));
-        const ms = Number(latest.v_real_m_s ?? (kmh / 3.6));
-        const omega = Number(latest.omega_rad_s);
-        const periodo = Number(latest.periodo_s);
-
-        document.getElementById('kmhValue').textContent = !Number.isNaN(kmh) ? kmh.toFixed(1) : '--';
-        document.getElementById('tValue').innerHTML = `${!Number.isNaN(periodo) && latest.periodo_s !== null ? periodo.toFixed(3) : '--'}<span class="u">s</span>`;
-        document.getElementById('omegaValue').innerHTML = `${!Number.isNaN(omega) && latest.omega_rad_s !== null ? omega.toFixed(1) : '--'}<span class="u">rad/s</span>`;
-        document.getElementById('vValue').innerHTML = `${!Number.isNaN(ms) && latest.v_real_m_s !== null ? ms.toFixed(2) : '--'}<span class="u">m/s</span>`;
-
-        const temp = latest.temperatura_c;
-        const pres = latest.presion_hpa;
-        document.getElementById('tempValue').innerHTML =
-          (temp !== null && temp !== undefined && !Number.isNaN(Number(temp)))
-            ? `${Number(temp).toFixed(1)}<span class="u">°C</span>`
-            : `--<span class="u">°C</span>`;
-        document.getElementById('presValue').innerHTML =
-          (pres !== null && pres !== undefined && !Number.isNaN(Number(pres)))
-            ? `${Number(pres).toFixed(1)}<span class="u">hPa</span>`
-            : `--<span class="u">hPa</span>`;
-
-        updateRotor(kmh, isStale);
-      } else {
-        updateRotor(null, true);
-      }
-
-      if (hasWindows) {
-        renderIosChart(windows);
-        const lastWin = windows[windows.length - 1];
-        const avgKmh = Number(lastWin.prom_km_h ?? 0);
-        const avgMs = Number(lastWin.prom_m_s ?? (avgKmh / 3.6));
-        const gustKmh = Number(lastWin.max_km_h ?? 0);
-        const muestras = Number(lastWin.muestras ?? 0);
-
-        document.getElementById('avg10Kmh').textContent = avgKmh.toFixed(1);
-        document.getElementById('avg10Ms').textContent = `Equivalente: ${avgMs.toFixed(2)} m/s`;
-        document.getElementById('window10Label').textContent = `Ventana ${formatWindowLabel(lastWin.inicio)}`;
-        document.getElementById('gust10Kmh').innerHTML = `${gustKmh.toFixed(1)}<span class="u">km/h</span>`;
-        document.getElementById('samples10Count').innerHTML = `${muestras}<span class="u">lec</span>`;
-
-        latestWindMs = avgMs;
-        updateHli();
-
-        document.getElementById('windowsCount').textContent = `${windows.length} bloques`;
-        document.getElementById('windowsTableBody').innerHTML = windows.slice().reverse().map(w => {
-          const pKmh = Number(w.prom_km_h ?? 0);
-          const pMs = Number(w.prom_m_s ?? (pKmh / 3.6));
-          const mKmh = Number(w.max_km_h ?? 0);
-          return `
-            <tr>
-              <td>${formatWindowLabel(w.inicio)}</td>
-              <td>${pKmh.toFixed(1)}</td>
-              <td>${pMs.toFixed(2)}</td>
-              <td>${mKmh.toFixed(1)}</td>
-              <td>${Number(w.muestras ?? 0)}</td>
-            </tr>
-          `;
-        }).join('');
-      } else {
-        renderIosChart([]);
-      }
+      const lineaConexion = online
+        ? `ESP32 conectado · última lectura ${timePart(ultima.recibido_en)}`
+        : `ESP32 desconectado · sin datos hace ${Math.round(edadMs / 60000)} min`;
+      const lineaInstantanea = instantanea !== null ? ` · última lectura: ${instantanea.toFixed(1)} km/h` : '';
+      $('windMeta').textContent = lineaConexion + lineaInstantanea;
     }
 
-    function updateHli() {
-      const bgt = Number(document.getElementById('bgtInput').value);
-      const rh = Number(document.getElementById('rhInput').value);
-      document.getElementById('bgtVal').textContent = `${bgt} °C`;
-      document.getElementById('rhVal').textContent = `${rh} %`;
-
-      if (latestWindMs === null || Number.isNaN(latestWindMs)) return;
-
-      const ws = Math.max(0.1, latestWindMs);
-      document.getElementById('hliWS').textContent = `${ws.toFixed(2)} m/s`;
-
-      const hli = bgt < 25
-        ? 10.66 + 0.28 * rh + 1.3 * bgt - ws
-        : 8.62 + 0.38 * rh + 1.55 * bgt - 0.5 * ws + Math.exp(2.4 - ws);
-
-      document.getElementById('hliValue').textContent = hli.toFixed(1);
-
-      const badge = document.getElementById('hliBadge');
-      const mini = document.getElementById('hliAlertaMini');
-      const cowIds = ['cowIdle', 'cowSafe', 'cowWatch', 'cowDanger'];
-      cowIds.forEach(id => document.getElementById(id).classList.remove('active'));
-      badge.className = 'hli-badge';
-
-      if (hli < 75) {
-        badge.classList.add('safe');
-        badge.textContent = 'Confort · Seguro';
-        mini.textContent = 'Seguro';
-        document.getElementById('cowSafe').classList.add('active');
-      } else if (hli < 96) {
-        badge.classList.add('watch');
-        badge.textContent = 'Alerta temprana';
-        mini.textContent = 'Precaución';
-        document.getElementById('cowWatch').classList.add('active');
-      } else {
-        badge.classList.add('danger');
-        badge.textContent = 'Estrés calórico alto';
-        mini.textContent = 'Alerta alta';
-        document.getElementById('cowDanger').classList.add('active');
-      }
+    function renderPresion(ultima) {
+      const pres = ultima && ultima.presion_hpa !== null && ultima.presion_hpa !== undefined
+        ? Number(ultima.presion_hpa)
+        : null;
+      $('presValue').innerHTML = `${pres === null ? '--' : pres.toFixed(1)}<span class="u">hPa</span>`;
     }
 
-    async function fetchTelemetry() {
-      const baseUrl = getBaseApiUrl();
-      const headers = {};
-      if (keyInput.value.trim()) {
-        headers['x-api-key'] = keyInput.value.trim();
-      }
+    function renderTemperatura(ultima) {
+      // Se usa la última lectura válida aunque el ESP32 esté desconectado.
+      const temp = ultima && ultima.temperatura_c !== null && ultima.temperatura_c !== undefined
+        ? Number(ultima.temperatura_c)
+        : null;
+      $('tempValue').innerHTML = `${temp === null ? '--' : temp.toFixed(1)}<span class="u">°C</span>`;
+      return temp;
+    }
 
-      setStatus('loading', 'Consultando…');
+    async function getJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function refresh() {
       try {
-        const [lastRes, winRes] = await Promise.all([
-          fetch(`${baseUrl}/ultima`, { headers }),
-          fetch(`${baseUrl}/ventanas?bloques=${BLOQUES_10MIN}`, { headers })
+        const [ultima, rows] = await Promise.all([
+          getJson('/api/lecturas/ultima'),
+          getJson('/api/lecturas/ventanas?bloques=' + BLOQUES)
         ]);
 
-        if (!lastRes.ok || !winRes.ok) {
-          throw new Error(`HTTP ${lastRes.status}/${winRes.status}`);
+        const hayUltima = ultima && ultima.recibido_en;
+        const edadMs = hayUltima ? Date.now() - new Date(ultima.recibido_en).getTime() : Infinity;
+        const online = edadMs <= STALE_MS;
+
+        if (!hayUltima) {
+          setStatus('loading', 'Sin datos todavía');
+          showState('<strong>Sin lecturas todavía.</strong>Esperando la primera transmisión del ESP32.');
+        } else if (!online) {
+          setStatus('offline', 'ESP32 desconectado');
+          showState(`<strong>ESP32 desconectado.</strong>Última transmisión: ${timePart(ultima.recibido_en)}. ` +
+            `No llegan lecturas nuevas desde hace ${Math.round(edadMs / 60000)} min.`);
+        } else {
+          setStatus('live', 'En vivo');
+          hideState();
         }
 
-        const latest = await lastRes.json();
-        const windows = await winRes.json();
-        renderFromBackend(latest, windows);
+        renderChart(rows);
+        renderViento(ultima, rows, online, edadMs);
+        const Ta = renderTemperatura(ultima);
+        renderPresion(ultima);
+
+        // V: promedio de 10 min; si no hay tramo cerrado, la última lectura instantánea.
+        const promedio = ultimoPromedioKmh(rows);
+        const instantanea = ultima && ultima.km_h !== null && ultima.km_h !== undefined ? Number(ultima.km_h) : null;
+        const V = online ? (promedio !== null ? promedio : (instantanea !== null ? instantanea : 0)) : 0;
+        renderWCI(Ta, V, online);
       } catch (err) {
-        clearDisplay('offline', 'Sin conexión', 'No se pudo consultar el servidor. Verifica la URL o que Node.js esté activo.');
+        setStatus('error', 'Sin conexión con el servidor');
+        showState(`<strong>No se pudo contactar al servidor.</strong>Detalle: ${err.message}.`);
+        $('windNow').textContent = '--';
+        $('windMeta').textContent = 'Sin conexión';
+        $('tempValue').innerHTML = '--<span class="u">°C</span>';
+        $('presValue').innerHTML = '--<span class="u">hPa</span>';
+        renderWCI(null, 0, false);
       }
     }
 
     function startPolling() {
       if (pollTimer) clearInterval(pollTimer);
-      fetchTelemetry();
-      const ms = Number(intervalInput.value);
-      if (ms > 0) {
-        pollTimer = setInterval(fetchTelemetry, ms);
-      }
+      refresh();
+      pollTimer = setInterval(refresh, POLL_MS);
     }
 
-    document.getElementById('bgtInput').addEventListener('input', updateHli);
-    document.getElementById('rhInput').addEventListener('input', updateHli);
-    connectBtn.addEventListener('click', startPolling);
-
-    clearDisplay('idle', 'Sin conectar', 'Pulsa Conectar o activa auto-actualizar para leer desde PostgreSQL.');
-    updateHli();
+    createChart();
+    startPolling(); // se conecta solo al abrir la página
   </script>
 </body>
 
